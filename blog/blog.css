@@ -1,0 +1,32 @@
+:root{
+  --paper:#fffdf3;--ink:#2c3a18;--ink-soft:#55663f;
+  --g950:#0b3419;--g900:#10401f;--g800:#14532d;--g:#1e8a46;
+  --g-soft:#dff3d3;--g-pale:#f0f9e6;--y:#ffd91a;--y-bg:#fff9d9;--y-deep:#f2b705;
+  --card-line:rgba(20,83,45,.16);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",-apple-system,sans-serif;font-size:17.5px;font-weight:500;line-height:1.95;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:var(--g)}
+.top-bar{background:#fff;border-bottom:2px solid var(--card-line)}
+.top-bar .in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top-bar .name{font-weight:900;font-size:19px;color:var(--g950);text-decoration:none}
+.top-bar .back{font-weight:900;font-size:15px;text-decoration:none}
+article{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.crumb{font-size:14px;color:var(--ink-soft);margin:0 0 18px}
+.crumb a{color:inherit}
+.cat{display:inline-block;background:var(--g-soft);color:var(--g900);font-weight:900;font-size:14px;padding:2px 14px;border-radius:999px}
+h1{font-size:clamp(25px,6vw,34px);font-weight:900;line-height:1.45;color:var(--g950);margin:12px 0 18px}
+.eyecatch{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:24px;display:block;margin:0 0 28px}
+h2{font-size:clamp(21px,5vw,25px);font-weight:900;line-height:1.5;color:var(--g950);margin:44px 0 14px;padding:4px 0 4px 16px;border-left:7px solid var(--y)}
+p{margin:0 0 18px}
+ul.check{padding:0;list-style:none;margin:0 0 20px}
+ul.check li{position:relative;padding-left:30px;margin:0 0 8px}
+ul.check li::before{content:"✓";position:absolute;left:0;top:0;color:#fff;background:var(--g);width:22px;height:22px;border-radius:50%;font-size:13px;font-weight:900;display:grid;place-items:center;margin-top:6px;line-height:1}
+.point{background:var(--y-bg);border:2px dashed var(--y-deep);border-radius:20px;padding:16px 20px;margin:24px 0}
+.point strong{color:var(--g950)}
+.cta{background:var(--g-pale);border:2px solid var(--card-line);border-radius:26px;padding:24px 22px;margin:48px 0 0;text-align:center}
+.cta p{margin:0 0 14px;font-weight:700}
+.cta .nofee{color:#d61f1f;font-weight:900}
+.cta a.btn{display:inline-block;background:linear-gradient(180deg,#0abb52,#048238);color:#fff;font-weight:900;text-decoration:none;padding:14px 30px;border-radius:999px;font-size:17px}
+footer{text-align:center;font-size:14px;color:var(--ink-soft);padding:24px 20px 36px;border-top:2px solid var(--card-line)}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>市町村別の施工事例｜沖縄伐採センター</title>
+  <meta name="description" content="沖縄本島26市町村の伐採・草刈りの施工事例を、市町村ごとにご覧いただけます。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="blog.css" />
+  <style>
+    article{max-width:960px}
+    .region{margin:0 0 18px}
+    .region h2{margin:24px 0 10px;font-size:19px}
+    .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+    .chips a{display:block;background:#fff;border:2px solid var(--g);border-radius:999px;padding:5px 16px;font-weight:900;font-size:16px;color:var(--g900);text-decoration:none}
+    .chips a[aria-current="true"]{background:var(--g800);border-color:var(--g800);color:#fff}
+    .chips .cnt{font-size:13px;margin-left:4px;opacity:.75}
+    #result{margin-top:40px;scroll-margin-top:16px}
+    #result h2{margin-top:0}
+    .cases{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+    @media (min-width:700px){ .cases{grid-template-columns:1fr 1fr} }
+    .case{background:#fff;border:2px solid var(--card-line);border-radius:24px;overflow:hidden}
+    .case .ba{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+    .case .ba figure{margin:0;position:relative}
+    .case .ba img{width:100%;height:150px;object-fit:cover;display:block}
+    .case .ba span{position:absolute;top:8px;left:8px;background:#fff;color:var(--g900);font-weight:900;font-size:13px;padding:0 10px;border-radius:999px}
+    .case .ba figure+figure span{background:var(--y)}
+    .case .body{padding:14px 18px 18px}
+    .case .meta{font-size:14px;color:var(--ink-soft);margin:0 0 4px}
+    .case h3{margin:0 0 6px;font-size:18px;line-height:1.5;color:var(--g950)}
+    .case p{margin:0;font-size:15.5px}
+    .case .more{display:inline-block;margin-top:8px;font-weight:900}
+    .empty{background:var(--y-bg);border:2px dashed var(--y-deep);border-radius:20px;padding:20px 22px}
+    .empty p{margin:0}
+  </style>
+</head>
+<body>
+  <header class="top-bar"><div class="in"><a class="name" href="../index.html">沖縄伐採センター</a><a class="back" href="../area.html">‹ 対応エリアへ</a></div></header>
+  <article>
+    <p class="crumb"><a href="../index.html">トップ</a> › <a href="../blog.html">ブログ</a> › 市町村別の施工事例</p>
+    <span class="cat">施工事例</span>
+    <h1>市町村から施工事例を探す</h1>
+    <p>沖縄本島の全26市町村に対応しています。市町村名を押すと、その地域での伐採・草刈りの事例がご覧いただけます。</p>
+
+    <div id="regions"></div>
+
+    <section id="result" aria-live="polite"></section>
+
+    <div class="cta">
+      <p>お住まいの地域の草刈り・伐採、まずは写真を送るだけ。<br />見積もり・現場確認は無料です。</p>
+      <p class="nofee">※追加料金は一切発生しません。</p>
+      <a class="btn" href="../price.html">料金を見る</a>
+    </div>
+  </article>
+  <footer>© 沖縄伐採センター</footer>
+
+  <script src="cases-data.js"></script>
+  <script>
+    (function(){
+      var REGIONS = [
+        ['北部', ['名護市','国頭村','大宜味村','東村','今帰仁村','本部町']],
+        ['中部', ['沖縄市','うるま市','宜野湾市','恩納村','宜野座村','金武町','読谷村','嘉手納町','北谷町','北中城村','中城村']],
+        ['南部', ['那覇市','浦添市','糸満市','豊見城市','南城市','西原町','与那原町','南風原町','八重瀬町']]
+      ];
+      var cases = window.CASES || [];
+      var all = [].concat.apply([], REGIONS.map(function(r){ return r[1]; }));
+      var params = new URLSearchParams(location.search);
+      var city = params.get('city');
+      if (all.indexOf(city) < 0) city = null;
+
+      function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+      function count(c){ return cases.filter(function(x){ return x.city === c; }).length; }
+
+      document.getElementById('regions').innerHTML = REGIONS.map(function(r){
+        return '<div class="region"><h2>' + r[0] + '</h2><ul class="chips">' + r[1].map(function(c){
+          var n = count(c);
+          return '<li><a href="?city=' + encodeURIComponent(c) + '#result"' + (c === city ? ' aria-current="true"' : '') + '>' + esc(c) + (n ? '<span class="cnt">' + n + '件</span>' : '') + '</a></li>';
+        }).join('') + '</ul></div>';
+      }).join('');
+
+      var out = document.getElementById('result');
+      if (!city) { out.innerHTML = ''; return; }
+      document.title = city + 'の施工事例｜沖縄伐採センター';
+      var list = cases.filter(function(x){ return x.city === city; })
+                      .sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+      if (!list.length) {
+        out.innerHTML = '<h2>' + esc(city) + 'の施工事例</h2><div class="empty"><p><strong>' + esc(city) + 'の事例は、ただいま準備中です。</strong><br />' + esc(city) + 'ももちろん対応エリアです。お気軽にご相談ください。</p></div>';
+        return;
+      }
+      out.innerHTML = '<h2>' + esc(city) + 'の施工事例（' + list.length + '件）</h2><ul class="cases">' + list.map(function(x){
+        var ba = (x.before || x.after) ? '<div class="ba">' +
+          (x.before ? '<figure><span>作業前</span><img src="' + esc(x.before) + '" alt="作業前：' + esc(x.title) + '" loading="lazy" /></figure>' : '') +
+          (x.after ? '<figure><span>作業後</span><img src="' + esc(x.after) + '" alt="作業後：' + esc(x.title) + '" loading="lazy" /></figure>' : '') + '</div>' : '';
+        return '<li class="case">' + ba + '<div class="body"><p class="meta">' + esc(x.city) + (x.category ? '・' + esc(x.category) : '') + (x.date ? '・' + esc(x.date) : '') + '</p><h3>' + esc(x.title) + '</h3>' + (x.summary ? '<p>' + esc(x.summary) + '</p>' : '') + (x.url ? '<a class="more" href="' + esc(x.url) + '">詳しく見る ›</a>' : '') + '</div></li>';
+      }).join('') + '</ul>';
+    })();
+  </script>
+</body>
+</html>

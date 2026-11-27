@@ -9,894 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
-    <style>
-      /* ============================================================
-         わくわくポップ・リデザイン（2026-10-30）
-         参考：どんぐり（donguri-bake.co.jp）の世界観
-         ・白ベース＋大きな余白に、有機的なブロブ（丸い色面）が
-           ゆっくり漂い・形を変えながら重なり合う
-         ・丸ゴシックの大きな見出し、カプセル型ボタン
-         ・スクロールでふわりと現れるアニメーション
-         配色は指定どおり「緑 × 黄色」が主役（空色ベースにしない）
-         読みやすさ（デジタル庁デザインシステム準拠）は維持：
-         ・大きな文字／ボタン64px／コントラスト確保／フォーカス表示
-         ・prefers-reduced-motion では全アニメーション停止
-         ============================================================ */
-      :root{
-        --paper:#fffdf3;
-        --paper-soft:#fffaf0;
-        --ink:#2c3a18;
-        --ink-soft:#55663f;
-        --g950:#0b3419;
-        --g900:#10401f;
-        --g800:#14532d;
-        --g:#1e8a46;
-        --g-vivid:#2fbf5a;
-        --g-soft:#dff3d3;
-        --g-pale:#f0f9e6;
-        --y:#ffd91a;
-        --y-bright:#ffe94d;
-        --y-deep:#f2b705;
-        --y-pale:#fff3ac;
-        --y-bg:#fff9d9;
-        --card-line:rgba(20,83,45,.16);
-        --line-btn:#06a847;
-        --line-btn-deep:#048238;
-        --focus:#d97706;
-        --shadow-card:0 14px 34px rgba(20,83,45,.10);
-        --shadow-btn-y:0 10px 22px rgba(242,183,5,.45), inset 0 -4px 0 rgba(146,104,0,.35);
-        --shadow-btn-g:0 10px 22px rgba(4,131,56,.32), inset 0 -4px 0 rgba(0,0,0,.16);
-        color-scheme:light;
-      }
-      *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
-      body{
-        margin:0;
-        font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",-apple-system,sans-serif;
-        font-size:17px;font-weight:500;line-height:1.9;
-        color:var(--ink);background:var(--paper);
-        -webkit-font-smoothing:antialiased;
-        overflow-x:hidden;
-      }
-      img{display:block;max-width:100%}
-      a{color:var(--g800)}
-      :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
-      .wrap{max-width:1140px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
-      section[id]{scroll-margin-top:96px}
-      @media (max-width:639px){ section[id]{scroll-margin-top:142px} }
-      section{position:relative}
-      .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-      /* ---------- blobs：漂う有機シェイプ ---------- */
-      .para{position:absolute;z-index:0;pointer-events:none;will-change:transform}
-      .blob{
-        width:100%;height:100%;
-        border-radius:58% 42% 55% 45% / 55% 48% 52% 45%;
-        animation:morph 14s ease-in-out infinite alternate;
-      }
-      .blob--y{background:var(--y)}
-      .blob--yb{background:var(--y-bright)}
-      .blob--yp{background:var(--y-pale)}
-      .blob--g{background:var(--g-vivid)}
-      .blob--gd{background:var(--g)}
-      .blob--gs{background:var(--g-soft)}
-      .blob--fade{opacity:.55}
-      .blob--fader{opacity:.32}
-      @keyframes morph{
-        0%{border-radius:58% 42% 55% 45% / 55% 48% 52% 45%;transform:rotate(0deg) scale(1)}
-        50%{border-radius:45% 55% 48% 52% / 60% 42% 58% 40%;transform:rotate(7deg) scale(1.05)}
-        100%{border-radius:52% 48% 62% 38% / 44% 58% 42% 56%;transform:rotate(-6deg) scale(.97)}
-      }
-      .dot{
-        position:absolute;border-radius:50%;pointer-events:none;z-index:0;
-        animation:bob 5s ease-in-out infinite alternate;
-      }
-      @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-16px)}}
-      @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-12px)}}
-      @keyframes wobble{
-        0%,100%{transform:rotate(-8deg) scale(1)}
-        50%{transform:rotate(-3deg) scale(1.06)}
-      }
-
-      /* ---------- scroll reveal ---------- */
-      html.anim .rv{opacity:0;transform:translateY(36px) scale(.985);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.9,.3,1)}
-      html.anim .rv.in{opacity:1;transform:none}
-      html.anim .rv[data-d="1"]{transition-delay:.08s}
-      html.anim .rv[data-d="2"]{transition-delay:.16s}
-      html.anim .rv[data-d="3"]{transition-delay:.24s}
-      html.anim .rv[data-d="4"]{transition-delay:.32s}
-
-      /* ---------- header ---------- */
-      header.site{
-        position:sticky;top:0;z-index:60;
-        background:rgba(255,253,243,.92);backdrop-filter:blur(8px);
-        border-bottom:3px solid var(--y);
-        box-shadow:0 4px 18px rgba(20,83,45,.07);
-      }
-      .header-in{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
-      .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
-      .logo-mark{flex:none;width:54px;height:54px;border-radius:50%;filter:drop-shadow(0 4px 6px rgba(20,83,45,.25));animation:logo-sway 12s ease-in-out infinite alternate}
-      @keyframes logo-sway{
-        0%{transform:rotate(0deg) scale(1)}
-        50%{transform:rotate(7deg) scale(1.05)}
-        100%{transform:rotate(-6deg) scale(.97)}
-      }
-      .logo-name{font-weight:900;font-size:clamp(19px,5.2vw,25px);letter-spacing:.03em;line-height:1.2;white-space:nowrap;color:var(--g900)}
-      .logo-name small{display:block;font-weight:700;font-size:11px;letter-spacing:.22em;color:var(--g)}
-      .header-right{margin-left:auto;display:flex;align-items:center;gap:10px}
-      .free-badge{
-        display:block;font-weight:900;font-size:12px;color:var(--g900);
-        background:var(--y);border-radius:999px;
-        padding:6px 13px;line-height:1.35;text-align:center;margin-left:auto;white-space:nowrap;
-        box-shadow:0 4px 10px rgba(242,183,5,.35);
-      }
-      @media (min-width:640px){ .free-badge{font-size:13px;padding:7px 15px} }
-      @media (max-width:639px){
-        .header-in{flex-wrap:wrap;row-gap:8px}
-        .logo-name{font-size:19px}
-        .logo-name small{font-size:10px}
-        .logo-mark{width:44px;height:44px}
-        .header-right{margin-left:0;width:100%;display:grid;grid-template-columns:auto 1fr;align-items:stretch;order:3}
-        .free-badge{margin-left:0;display:grid;place-items:center}
-        .header-right .btn-header{width:100%;padding:11px 10px;font-size:15px}
-        .hamburger{order:2;margin-left:auto}
-      }
-      /* ---------- hamburger ---------- */
-      .hamburger{
-        flex:none;width:64px;height:58px;
-        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
-        background:var(--g800);color:#fff;border:none;cursor:pointer;
-        border-radius:20px;box-shadow:0 6px 14px rgba(20,83,45,.28);
-        -webkit-tap-highlight-color:transparent;
-        transition:transform .18s ease,background .18s ease;
-      }
-      .hamburger:active{transform:scale(.95)}
-      @media (hover:hover){ .hamburger:hover{background:var(--g900)} }
-      .hamburger .bars{position:relative;display:block;width:26px;height:18px}
-      .hamburger .bars i{
-        position:absolute;left:0;width:26px;height:3.5px;border-radius:99px;
-        background:var(--y);display:block;
-        transition:top .25s ease,transform .25s ease,opacity .2s ease;
-      }
-      .hamburger .bars i:nth-child(1){top:0}
-      .hamburger .bars i:nth-child(2){top:7.25px}
-      .hamburger .bars i:nth-child(3){top:14.5px}
-      .hamburger .h-label{font-family:inherit;font-weight:900;font-size:10.5px;letter-spacing:.05em;line-height:1;margin-top:6px;color:#fff;white-space:nowrap}
-      .hamburger[aria-expanded="true"] .bars i:nth-child(1){top:7.25px;transform:rotate(45deg)}
-      .hamburger[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
-      .hamburger[aria-expanded="true"] .bars i:nth-child(3){top:7.25px;transform:rotate(-45deg)}
-      /* ---------- drawer menu（ハンバーガーで開閉） ---------- */
-      nav.drawer{
-        background:var(--paper);
-        border-top:1px dashed rgba(20,83,45,.25);
-        box-shadow:0 18px 24px -18px rgba(20,83,45,.35);
-      }
-      nav.drawer[hidden]{display:none}
-      nav.drawer.open{animation:drawerIn .32s cubic-bezier(.22,.9,.3,1)}
-      @keyframes drawerIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-      nav.drawer ul{list-style:none;margin:0;padding:14px 0 18px;display:grid;gap:8px}
-      nav.drawer a{
-        display:flex;align-items:center;gap:12px;min-height:56px;
-        padding:10px 16px;font-weight:900;font-size:17.5px;line-height:1.4;
-        color:var(--g950);text-decoration:none;border-radius:18px;
-        background:#fff;border:2px solid var(--g-soft);
-        transition:background .2s ease,border-color .2s ease,transform .18s ease;
-      }
-      nav.drawer a .n{
-        flex:none;width:30px;height:30px;border-radius:50%;
-        background:var(--y);color:var(--g950);
-        display:grid;place-items:center;font-size:14px;font-weight:900;
-        font-variant-numeric:tabular-nums;
-      }
-      nav.drawer a .arr{margin-left:auto;color:var(--g);font-weight:900;font-size:20px}
-      @media (hover:hover){
-        nav.drawer a:hover{background:var(--y-bg);border-color:var(--y);transform:translateX(3px)}
-      }
-      nav.drawer a:active{background:var(--y-bg);border-color:var(--y)}
-      @media (min-width:760px){
-        nav.drawer ul{grid-template-columns:1fr 1fr 1fr;gap:10px;padding:16px 0 20px}
-      }
-
-      /* ---------- buttons：カプセル型CTA ---------- */
-      .btn{
-        position:relative;
-        display:inline-flex;align-items:center;justify-content:center;gap:10px;
-        border:none;cursor:pointer;text-decoration:none;
-        font-family:inherit;font-weight:900;line-height:1.3;
-        border-radius:999px;padding:15px 24px;font-size:18.5px;min-height:64px;
-        -webkit-tap-highlight-color:transparent;
-        transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
-      }
-      .btn svg{flex:none;width:27px;height:27px}
-      .btn:active{transform:translateY(2px) scale(.99)}
-      .btn-phone{background:linear-gradient(180deg,var(--y-bright),var(--y-deep));color:#26330c;box-shadow:var(--shadow-btn-y)}
-      .btn-phone small{display:block;font-size:13px;font-weight:700;letter-spacing:.03em;opacity:.85}
-      .btn-line{background:linear-gradient(180deg,#0abb52,var(--line-btn-deep));color:#fff;box-shadow:var(--shadow-btn-g);text-shadow:0 1px 2px rgba(0,60,25,.3)}
-      .btn-line small{display:block;font-size:13px;font-weight:700;opacity:.95;text-shadow:none}
-      @media (hover:hover){
-        .btn:hover{transform:translateY(-3px) scale(1.015)}
-        .btn-phone:hover{filter:brightness(1.04)}
-        .btn-line:hover{filter:brightness(1.07)}
-      }
-      .btn-header{padding:10px 18px;font-size:16px;min-height:48px}
-      .btn-header .num{font-size:15px;letter-spacing:.02em}
-      .btn-block{width:100%}
-
-      /* ---------- HERO：白地にブロブと切り抜きが舞う ---------- */
-      .hero{position:relative;overflow:hidden;background:var(--paper);padding-bottom:8px}
-      .hero-grid{position:relative;display:grid;gap:4px;padding-top:18px}
-      @media (min-width:640px){ .hero-grid{padding-top:40px} }
-      .hero-eyebrow{
-        display:inline-flex;align-items:center;gap:9px;
-        font-weight:900;font-size:14.5px;letter-spacing:.04em;color:var(--g900);
-        background:var(--y-pale);border:2px solid var(--y);
-        padding:7px 16px;border-radius:999px;margin:26px 0 16px;
-      }
-      .hero-eyebrow .dotp{position:static;width:9px;height:9px;border-radius:50%;background:var(--g-vivid);flex:none;animation:bob 2.6s ease-in-out infinite alternate}
-      .hero h1{
-        font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;font-weight:400;
-        font-size:clamp(34px,9.2vw,60px);line-height:1.42;letter-spacing:.01em;
-        margin:0 0 20px;color:var(--g950);
-      }
-      .hero h1 .hl{
-        color:var(--g800);
-        background:linear-gradient(transparent 64%, var(--y) 64%, var(--y) 94%, transparent 94%);
-        padding:0 5px;border-radius:4px;
-      }
-      .hero h1 .pop{display:inline-block;transform:rotate(-2deg)}
-      .hero-sub{font-size:clamp(16.5px,4.4vw,19px);font-weight:500;color:var(--ink-soft);margin:0 0 24px;max-width:34em}
-      .hero-sub strong{color:var(--g900);font-weight:900}
-      .hero-points{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:9px}
-      .hero-points li{
-        display:inline-flex;align-items:center;gap:7px;
-        background:#fff;color:var(--g900);
-        font-weight:900;font-size:14px;line-height:1.4;
-        padding:8px 14px;border-radius:999px;border:2px solid var(--g-soft);
-        box-shadow:0 4px 12px rgba(20,83,45,.07);
-      }
-      .hero-points .check{flex:none;width:19px;height:19px;border-radius:50%;background:var(--g-vivid);display:grid;place-items:center}
-      .hero-points .check svg{width:11px;height:11px}
-      .hero-cta{display:grid;gap:12px;max-width:640px}
-
-      /* ファーストビュー主役：「他社見積もり大歓迎！」を列幅いっぱいに */
-      .hero-copy{container-type:inline-size;min-width:0}
-      @media (max-width:639px){ .hero > .para:first-child{width:300px !important;height:280px !important;top:-200px !important;right:-170px !important} }
-      .hero-burst{
-        display:inline-grid;place-items:center;margin:0 0 6px 2px;
-        width:200px;height:54px;
-        position:relative;color:var(--g950);
-        transform-origin:center;
-      }
-      .hero-burst::before,.hero-burst::after{content:"";position:absolute;clip-path:polygon(50% 0%,56.5% 11.4%,63% 1.4%,68.4% 13.6%,75% 4.2%,79% 17.2%,85.4% 9.6%,87.5% 22.6%,93.7% 17.2%,93.6% 30.4%,99% 27.2%,96.5% 40.4%,100% 41.6%,98% 50%,100% 58.4%,96.5% 59.6%,99% 72.8%,93.6% 69.6%,93.7% 82.8%,87.5% 77.4%,85.4% 90.4%,79% 82.8%,75% 95.8%,68.4% 86.4%,63% 98.6%,56.5% 88.6%,50% 100%,43.5% 88.6%,37% 98.6%,31.6% 86.4%,25% 95.8%,21% 82.8%,14.6% 90.4%,12.5% 77.4%,6.3% 82.8%,6.4% 69.6%,1% 72.8%,3.5% 59.6%,0% 58.4%,2% 50%,0% 41.6%,3.5% 40.4%,1% 27.2%,6.4% 30.4%,6.3% 17.2%,12.5% 22.6%,14.6% 9.6%,21% 17.2%,25% 4.2%,31.6% 13.6%,37% 1.4%,43.5% 11.4%)}
-      .hero-burst::before{inset:0;background:var(--g800)}
-      .hero-burst::after{inset:4px 6px;background:var(--y)}
-      .hero-burst span{position:relative;z-index:1;font-weight:900;font-size:19px;line-height:1;letter-spacing:.04em;transform:rotate(-3deg)}
-      html.anim .hero-burst.in{animation:burstBounce 2.8s ease-in-out .9s infinite}
-      @keyframes burstBounce{0%,70%,100%{transform:scale(1) rotate(-2deg)}80%{transform:scale(1.07) rotate(-2deg)}90%{transform:scale(.98) rotate(-2deg)}}
-      .hero h1.hero-h1{margin:0 0 14px;font-size:inherit;line-height:1}
-      .h1-main{display:block;color:var(--g950)}
-      .h1-l1,.h1-l2{display:block;white-space:nowrap}
-      /* 1行目「他社見積もり」（6文字）が列幅いっぱいになる大きさ */
-      .h1-l1{font-size:min(calc((100vw - 44px) / 6.15), 96px);font-size:min(calc(100cqi / 6.15), 96px);line-height:1.15;letter-spacing:0}
-      .h1-l2{font-size:min(calc((100vw - 44px) / 4.7), 118px);font-size:min(calc(100cqi / 4.7), 118px);line-height:1.12;letter-spacing:0}
-      .h1-l2 .hl{padding:0 .06em}
-      .h1-sub{display:block;margin-top:8px;font-size:clamp(24px,6.9vw,36px);line-height:1.4;color:var(--g900)}
-      .hero-cta{margin-bottom:0}
-      .cta-note{margin-bottom:4px}
-      /* 写真のそばの吹き出し */
-      .hero-say{
-        position:absolute;z-index:4;right:-3%;top:-5%;margin:0;
-        background:#fff;color:var(--g900);border:3px solid var(--g800);
-        font-weight:900;font-size:17px;line-height:1.35;text-align:center;
-        padding:9px 16px;border-radius:24px;
-        box-shadow:0 8px 18px rgba(20,83,45,.18);
-        animation:floaty 5s ease-in-out infinite alternate;
-      }
-      .hero-say::after{
-        content:"";position:absolute;left:18px;bottom:-14px;
-        width:0;height:0;border-style:solid;border-width:14px 14px 0 0;
-        border-color:var(--g800) transparent transparent transparent;
-      }
-      @media (max-width:899px){
-        .hero-figure{margin-top:72px}
-        .hero-say{top:-14%;right:-4%}
-      }
-      .cta-note{font-size:13.5px;color:var(--ink-soft);text-align:center;margin:6px 0 0;font-weight:700}
-      /* 人物ステージ：黄色いブロブの上に立つ */
-      .hero-figure{position:relative;margin:22px auto 0;width:min(400px,86vw)}
-      .hero-figure .stage-blob{
-        position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);
-        width:112%;aspect-ratio:1.04;
-      }
-      .hero-figure .stage-blob .blob{background:var(--y)}
-      .hero-figure .stage-blob2{
-        position:absolute;left:6%;bottom:0;width:52%;aspect-ratio:1;opacity:.85;
-      }
-      .hero-figure .stage-blob2 .blob{background:var(--g-vivid)}
-      .hero-figure img{position:relative;z-index:2;width:100%;height:auto;filter:drop-shadow(0 16px 22px rgba(20,83,45,.28));animation:floaty 4.5s ease-in-out infinite alternate}
-      .price-sticker{
-        position:absolute;z-index:4;left:-5%;bottom:15%;
-        width:140px;height:140px;border-radius:50%;
-        background:var(--y);
-        border:5px solid #fff;box-shadow:0 12px 26px rgba(146,104,0,.35);
-        animation:wobble 3.6s ease-in-out infinite;
-        display:flex;flex-direction:column;align-items:center;justify-content:center;
-        color:var(--g950);text-align:center;line-height:1.1;padding:8px;
-      }
-      .price-sticker .s-label{font-weight:900;font-size:14px;letter-spacing:.14em;color:var(--g800)}
-      .price-sticker .s-num{font-weight:900;font-size:42px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-      .price-sticker .s-num small{font-size:16px;font-weight:900}
-      .price-sticker .s-unit{font-weight:900;font-size:14px}
-      .price-sticker .s-tax{font-size:14px;font-weight:900;color:var(--g950);margin-top:2px;letter-spacing:-.02em}
-      .hero-tag{
-        position:absolute;z-index:3;background:#fff;color:var(--g900);
-        font-weight:900;font-size:13.5px;line-height:1.4;
-        padding:8px 14px;border-radius:999px;border:2px solid var(--g-soft);
-        box-shadow:0 8px 18px rgba(20,83,45,.16);
-        animation:floaty 5.5s ease-in-out infinite alternate;
-      }
-      .hero-tag small{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft)}
-      .hero-tag--local{top:8%;left:-3%}
-      .hero-tag--local::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g-vivid);margin-right:6px;vertical-align:1px}
-      .hero-tag--pro{top:33%;right:-4%;background:var(--g800);color:#fff;border-color:var(--g800);animation-delay:.8s}
-      .hero-tag--pro small{color:#cdeeda}
-      @media (max-width:420px){
-        .hero-tag{font-size:12px;padding:7px 11px}
-        .hero-tag--local{left:0}
-        .hero-tag--pro{right:0}
-        .price-sticker{width:136px;height:136px;left:-2%}
-        .price-sticker .s-num{font-size:36px}
-      }
-      /* 実績：3つのカプセルカード */
-      .hero-stats{position:relative;z-index:5;margin-top:30px}
-      .hero-stats-in{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-      .hero-stats .stat{
-        background:#fff;border:2px solid var(--g-soft);border-radius:26px;
-        padding:16px 8px 14px;text-align:center;line-height:1.3;
-        box-shadow:var(--shadow-card);
-      }
-      .hero-stats .stat:nth-child(2){border-color:var(--y);background:var(--y-bg)}
-      .hero-stats .stat .num{display:block;font-weight:900;font-size:clamp(19px,5.4vw,27px);color:var(--g800);letter-spacing:.01em;font-variant-numeric:tabular-nums}
-      .hero-stats .stat .num em{font-style:normal;color:#b97e04}
-      .hero-stats .stat .lbl{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-top:3px}
-      @media (min-width:900px){
-        .hero-grid{grid-template-columns:1.08fr .92fr;gap:40px;padding-top:60px;align-items:start}
-        .hero-cta{grid-template-columns:1fr 1fr}
-        .hero-figure{margin-top:6px;width:min(460px,100%)}
-        .price-sticker{width:166px;height:166px}
-        .price-sticker .s-num{font-size:48px}
-        .hero-stats{margin-top:38px}
-        .hero-stats .stat{padding:20px 12px 18px}
-      }
-
-      /* ---------- marquee：流れ続ける緑の帯 ---------- */
-      .marquee{
-        background:var(--g800);color:#fff;overflow:hidden;
-        padding:15px 0;margin-top:34px;position:relative;z-index:3;
-        transform:rotate(-.6deg) scale(1.02);
-        box-shadow:0 10px 24px rgba(20,83,45,.22);
-      }
-      .marquee-track{display:flex;width:max-content;animation:marq 30s linear infinite}
-      .marquee-track span{
-        display:inline-flex;align-items:center;gap:26px;padding-right:26px;
-        font-weight:900;font-size:16.5px;letter-spacing:.05em;white-space:nowrap;
-      }
-      .marquee-track i{width:10px;height:10px;border-radius:50%;background:var(--y);flex:none}
-      .marquee-track b{color:var(--y-bright);font-weight:900}
-      @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-      /* ---------- sections ---------- */
-      section{padding:84px 0;overflow:hidden}
-      @media (max-width:640px){ section{padding:64px 0} }
-      .sec-head{margin:0 0 38px;max-width:46em;position:relative;z-index:2}
-      .sec-label{
-        display:inline-flex;align-items:center;gap:8px;
-        font-weight:900;font-size:13.5px;letter-spacing:.08em;
-        color:var(--g900);background:var(--y);
-        padding:5px 15px;border-radius:999px;margin:0 0 16px;
-        box-shadow:0 4px 10px rgba(242,183,5,.3);
-      }
-      .sec-label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g800)}
-      .sec-head h2{font-weight:900;font-size:clamp(27px,6.8vw,40px);line-height:1.45;margin:0;color:var(--g950);letter-spacing:.01em}
-      .sec-head h2 .hl{background:linear-gradient(transparent 66%, var(--y) 66%, var(--y) 95%, transparent 95%);padding:0 4px;border-radius:4px}
-      .sec-head p{margin:14px 0 0;color:var(--ink-soft);font-weight:500;font-size:17.5px}
-      .alt{background:var(--g-pale)}
-      .sec-head-flex{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end;justify-content:space-between;max-width:none}
-      .sec-figure{flex:none;align-self:flex-end;position:relative;z-index:2}
-      .sec-figure img{height:150px;width:auto;filter:drop-shadow(0 8px 10px rgba(20,83,45,.18));animation:floaty 5s ease-in-out infinite alternate}
-      @media (max-width:640px){ .sec-figure img{height:112px} }
-
-      /* concerns */
-      .concerns-grid{display:grid;gap:28px;position:relative;z-index:2}
-      .concerns-stage{
-        position:relative;border-radius:46% 54% 52% 48% / 12% 12% 14% 14%;
-        overflow:hidden;min-height:330px;
-        display:flex;align-items:flex-end;justify-content:center;
-        background:var(--y-pale);
-        box-shadow:var(--shadow-card);
-      }
-      .concerns-stage::before{
-        content:"";position:absolute;left:50%;bottom:-50%;transform:translateX(-50%);
-        width:130%;aspect-ratio:1;border-radius:50%;background:var(--y);
-      }
-      .concerns-stage img{position:relative;z-index:1;height:340px;width:auto;max-width:88%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(20,83,45,.2))}
-      .concerns-stage figcaption{
-        position:absolute;z-index:2;left:14px;bottom:14px;
-        background:var(--g950);color:#fff;
-        font-size:14px;font-weight:900;padding:8px 15px;border-radius:999px;line-height:1.45;
-      }
-      .concern-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-      .concern-list li{
-        display:flex;gap:14px;align-items:flex-start;
-        background:#fff;border:2px solid var(--card-line);border-radius:22px;
-        box-shadow:0 4px 14px rgba(20,83,45,.05);
-        padding:17px 18px;font-weight:700;font-size:17.5px;line-height:1.6;
-      }
-      .concern-list .box{flex:none;width:28px;height:28px;margin-top:3px;border-radius:50%;display:grid;place-items:center;background:var(--g-vivid)}
-      .concern-list .box svg{width:16px;height:16px}
-      .concerns-foot{
-        margin-top:22px;background:var(--g800);color:#fff;border-radius:26px;
-        padding:24px 22px;font-weight:900;font-size:clamp(18px,5vw,21px);line-height:1.65;text-align:center;
-        box-shadow:var(--shadow-card);
-      }
-      .concerns-foot span{color:var(--y-bright)}
-      @media (min-width:900px){ .concerns-grid{grid-template-columns:.9fr 1.1fr;align-items:stretch} .concerns-stage img{height:410px} }
-
-      /* reasons */
-      .reason-list{display:grid;gap:18px;position:relative;z-index:2}
-      .reason{background:#fff;border:2px solid var(--card-line);border-radius:28px;padding:26px;box-shadow:var(--shadow-card)}
-      .reason-num{
-        display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;
-        font-weight:900;font-size:19px;color:var(--g950);
-        background:var(--y);margin-bottom:14px;
-        box-shadow:0 5px 12px rgba(242,183,5,.35);
-        font-variant-numeric:tabular-nums;
-      }
-      .reason h3{font-size:clamp(20px,5.4vw,24px);font-weight:900;margin:0 0 8px;line-height:1.45;color:var(--g950)}
-      .reason p{margin:0;color:var(--ink-soft);font-weight:500}
-      .reason p strong{color:var(--g900)}
-      .reason--hero{display:grid;gap:8px 24px}
-      .reason--hero figure{margin:0;display:flex;align-items:flex-end;justify-content:center;background:var(--g-soft);border-radius:58% 42% 55% 45% / 14% 14% 16% 16%;overflow:hidden}
-      .reason--hero figure img{height:196px;width:auto;max-width:92%;object-fit:contain;padding-top:14px;filter:drop-shadow(0 8px 10px rgba(20,83,45,.18))}
-      @media (min-width:760px){
-        .reason-list{grid-template-columns:1fr 1fr}
-        .reason:first-child{grid-column:1 / -1}
-        .reason--hero{grid-template-columns:1.25fr .75fr;align-items:stretch}
-      }
-      .photo-duo{display:grid;gap:18px;margin-top:18px;position:relative;z-index:2}
-      .photo-duo figure{margin:0;position:relative}
-      .photo-duo img{width:100%;height:250px;object-fit:cover;border-radius:60px 26px 60px 26px;box-shadow:var(--shadow-card)}
-      .photo-duo figure:nth-child(2) img{border-radius:26px 60px 26px 60px}
-      .photo-duo figcaption{
-        position:absolute;left:14px;bottom:14px;background:var(--g950);color:#fff;
-        font-size:13.5px;font-weight:900;padding:7px 14px;border-radius:999px;line-height:1.45;
-      }
-      @media (min-width:760px){ .photo-duo{grid-template-columns:1fr 1fr} }
-
-      /* services */
-      .service-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative;z-index:2}
-      .service-grid li{background:#fff;border:2px solid var(--card-line);border-radius:26px;padding:20px 17px;box-shadow:0 4px 14px rgba(20,83,45,.05);transition:transform .2s ease}
-      @media (hover:hover){ .service-grid li:hover{transform:translateY(-4px) rotate(-.5deg)} }
-      .service-grid .icon{width:54px;height:54px;border-radius:58% 42% 55% 45% / 55% 48% 52% 45%;background:var(--y);display:grid;place-items:center;margin-bottom:11px;animation:morph 11s ease-in-out infinite alternate}
-      .service-grid .icon svg{width:29px;height:29px}
-      .service-grid h3{font-size:17.5px;font-weight:900;margin:0 0 4px;line-height:1.45;color:var(--g950)}
-      .service-grid p{margin:0;font-size:14.5px;color:var(--ink-soft);font-weight:500;line-height:1.65}
-      .service-photo{margin:30px 0 0;position:relative;z-index:2}
-      .service-photo img{width:100%;height:230px;object-fit:cover;border-radius:26px 60px 26px 60px;box-shadow:var(--shadow-card)}
-      .service-photo figcaption{
-        position:absolute;left:14px;bottom:14px;background:var(--g950);color:#fff;
-        font-size:13.5px;font-weight:900;padding:7px 14px;border-radius:999px;line-height:1.45;
-      }
-      @media (min-width:900px){ .service-grid{grid-template-columns:repeat(4,1fr);gap:16px} .service-photo img{height:320px} }
-
-      /* cases：施工事例（ビフォーアフター） */
-      .case-list{display:grid;gap:26px;position:relative;z-index:2}
-      .case-card{background:#fff;border:2px solid var(--card-line);border-radius:30px;padding:20px 16px 22px;box-shadow:var(--shadow-card);display:grid;gap:16px}
-      .case-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0;font-weight:900;font-size:clamp(21px,5.6vw,26px);line-height:1.4;color:var(--g950)}
-      .case-num{display:inline-block;background:var(--g800);color:#fff;font-size:14px;letter-spacing:.06em;padding:4px 14px;border-radius:999px;line-height:1.5}
-      .ba-pair{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center}
-      .ba-shot{margin:0;position:relative;min-width:0}
-      .ba-shot img{display:block;width:100%;height:260px;object-fit:cover;border-radius:20px;box-shadow:0 8px 18px rgba(20,83,45,.12)}
-      .ba-tag{position:absolute;left:8px;top:8px;z-index:1;font-weight:900;font-size:15px;line-height:1.4;padding:5px 14px;border-radius:999px;box-shadow:0 4px 10px rgba(20,83,45,.2)}
-      .ba-tag--before{background:#fff;color:var(--ink);border:2px solid #b8c4a8}
-      .ba-tag--after{background:var(--y);color:var(--g950);border:2px solid var(--y-deep)}
-      .ba-arrow{justify-self:center;width:0;height:0;border-style:solid;border-width:11px 0 11px 14px;border-color:transparent transparent transparent var(--g)}
-      /* 横長の写真はスマホでは縦に積む（作業前→作業後） */
-      .ba-pair--wide{grid-template-columns:1fr;grid-template-rows:auto 26px auto}
-      .ba-pair--wide .ba-shot img{height:auto;aspect-ratio:16/9}
-      .ba-pair--wide .ba-arrow{border-width:14px 11px 0 11px;border-color:var(--g) transparent transparent transparent}
-      @media (min-width:640px){
-        .case-card{padding:26px 26px 28px}
-        .ba-shot img{height:380px}
-        .ba-pair--wide{grid-template-columns:1fr 34px 1fr;grid-template-rows:none}
-        .ba-pair--wide .ba-arrow{border-width:13px 0 13px 17px;border-color:transparent transparent transparent var(--g)}
-        .ba-pair{grid-template-columns:1fr 34px 1fr}
-        .ba-arrow{border-width:13px 0 13px 17px}
-        .ba-tag{font-size:16px;left:12px;top:12px}
-      }
-      @media (min-width:900px){
-        .case-list{grid-template-columns:1fr 1fr}
-        .case-list .case-card:first-child{grid-column:1 / -1}
-        .case-list .case-card:first-child{grid-template-columns:1fr 1.4fr;align-items:center}
-        .case-list .case-card:first-child .case-title{grid-column:1 / -1}
-      }
-
-      .case-video{margin:30px auto 0;width:100%;max-width:420px;position:relative;z-index:2;text-align:center}
-      .case-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:var(--g-soft);border-radius:30px;border:4px solid #fff;box-shadow:var(--shadow-card)}
-      .case-video figcaption{display:inline-block;margin-top:14px;background:var(--g800);color:#fff;font-weight:900;font-size:16px;line-height:1.5;padding:6px 18px;border-radius:999px}
-
-      /* price：黄色い世界に白カード */
-      .price-sec{background:var(--y);color:var(--ink)}
-      .price-sec .sec-label{background:var(--g800);color:#fff;box-shadow:0 4px 10px rgba(20,83,45,.3)}
-      .price-sec .sec-label::before{background:var(--y)}
-      .price-sec .sec-head h2{color:var(--g950)}
-      .price-sec .sec-label{font-size:14.5px}
-      .price-sec .sec-head p:not(.sec-label){color:var(--g950);font-weight:700}
-      /* 黄色地では装飾ブロブを薄くして、文字の背面で目立たせない */
-      .price-sec .para .blob{opacity:.14}
-      .price-head{display:grid;gap:8px;align-items:end;position:relative;z-index:2}
-      .price-stage{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:200px}
-      .price-stage::before{
-        content:"";position:absolute;inset:auto 0 0 0;height:82%;
-        background:#fff;border-radius:999px 999px 26px 26px;opacity:.55;
-      }
-      .price-stage img{position:relative;z-index:1;height:228px;width:auto;max-width:92%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(146,104,0,.3));animation:floaty 5s ease-in-out infinite alternate}
-      .price-stage .bubble{
-        position:absolute;z-index:2;top:0;right:2%;
-        background:#fff;color:var(--g950);font-weight:900;font-size:15px;line-height:1.45;
-        padding:9px 15px;border-radius:999px;border:3px solid var(--g800);
-        box-shadow:0 8px 18px rgba(146,104,0,.25);transform:rotate(2deg);
-      }
-      @media (min-width:900px){ .price-head{grid-template-columns:1.2fr .8fr} }
-      .price-grid{display:grid;gap:20px;position:relative;z-index:2}
-      .price-card{position:relative;background:#fff;color:var(--ink);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(146,104,0,.28)}
-      .price-card--pick::after{
-        content:"おすすめ";position:absolute;top:14px;right:-38px;z-index:3;
-        background:var(--g800);color:var(--y-bright);font-weight:900;font-size:14px;letter-spacing:.2em;
-        padding:5px 44px;transform:rotate(38deg);box-shadow:0 4px 10px rgba(0,0,0,.2);
-      }
-      .price-card img.photo{width:100%;height:190px;object-fit:cover}
-      .price-card .cutout-top{
-        background:var(--y-pale);display:flex;align-items:flex-end;justify-content:center;height:190px;overflow:hidden;
-      }
-      .price-card .cutout-top img{height:180px;width:auto;max-width:88%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(20,83,45,.2))}
-      .price-body{padding:22px 22px 26px;display:flex;flex-direction:column;gap:4px;flex:1}
-      .price-name{font-weight:900;font-size:20px;margin:0;line-height:1.4;display:flex;align-items:center;gap:9px;color:var(--g950)}
-      .price-name::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--y-deep);flex:none;box-shadow:0 0 0 3px var(--y-pale)}
-      .price-main{display:flex;align-items:baseline;gap:6px;margin:4px 0 0;flex-wrap:wrap}
-      .price-num{font-weight:900;font-variant-numeric:tabular-nums;font-size:56px;line-height:1.02;color:var(--g800);letter-spacing:-.015em}
-      .price-unit{font-weight:900;font-size:19px}
-      .price-tax{font-size:15.5px;font-weight:700;color:var(--g900);margin:0}
-      .price-desc{font-size:16px;color:var(--ink);font-weight:500;margin:8px 0 0;line-height:1.7}
-      .price-note{
-        margin-top:30px;border:3px dashed var(--g800);border-radius:26px;
-        padding:22px;text-align:center;font-weight:900;position:relative;z-index:2;
-        font-size:clamp(17px,4.8vw,20px);line-height:1.6;color:var(--g950);background:rgba(255,255,255,.7);
-      }
-      .price-note small{display:block;font-weight:700;font-size:15.5px;color:var(--g950);margin-top:4px}
-      @media (min-width:900px){ .price-grid{grid-template-columns:repeat(3,1fr)} .price-card img.photo{height:200px} .price-card .cutout-top{height:200px} .price-card .cutout-top img{height:190px} }
-
-      /* flow */
-      .flow-wrap{display:grid;gap:12px;position:relative;z-index:2}
-      .flow-side figure{margin:20px 0 0;display:flex;justify-content:center}
-      .flow-side figure img{height:255px;width:auto;max-width:86%;filter:drop-shadow(0 10px 12px rgba(20,83,45,.18));animation:floaty 5.5s ease-in-out infinite alternate}
-      .flow-list{list-style:none;margin:0;padding:0;position:relative}
-      .flow-list::before{content:"";position:absolute;left:29px;top:34px;bottom:34px;width:4px;border-radius:2px;background:repeating-linear-gradient(180deg,var(--g-vivid) 0 10px,transparent 10px 20px)}
-      .flow-list li{position:relative;display:grid;grid-template-columns:60px 1fr;gap:17px;padding:20px 0}
-      .step-num{position:relative;z-index:1;width:60px;height:60px;border-radius:50%;background:var(--y);color:var(--g950);display:grid;place-items:center;font-weight:900;font-size:25px;box-shadow:0 6px 14px rgba(242,183,5,.4);border:3px solid #fff;font-variant-numeric:tabular-nums}
-      .flow-list li:nth-child(even) .step-num{background:var(--g-vivid);color:#fff;box-shadow:0 6px 14px rgba(20,83,45,.3)}
-      .flow-list h3{margin:8px 0 6px;font-size:19.5px;font-weight:900;line-height:1.45;color:var(--g950)}
-      .flow-list p{margin:0;color:var(--ink-soft);font-weight:500}
-      .step-tag{display:inline-block;background:var(--y-pale);color:#8a6400;font-weight:900;font-size:13px;border-radius:999px;padding:2px 11px;margin-left:8px;vertical-align:2px;border:1.5px solid var(--y)}
-      @media (min-width:900px){
-        .flow-wrap{grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
-        .flow-side{position:sticky;top:120px}
-      }
-
-      /* area */
-      .area-sec{background:var(--g-pale)}
-      .area-grid{display:grid;gap:26px;position:relative;z-index:2}
-      .area-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-      .area-chips li{
-        background:#fff;border:2px solid var(--g);border-radius:999px;
-        padding:7px 18px;font-weight:900;font-size:16.5px;line-height:1.5;color:var(--g900);
-        box-shadow:0 3px 8px rgba(20,83,45,.06);
-      }
-      .area-chips li.wide{background:var(--g800);color:#fff;border-color:var(--g800)}
-      .area-note{margin:16px 0 0;color:var(--ink-soft);font-weight:500}
-      .area-points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-      .area-points li{
-        display:flex;gap:12px;align-items:flex-start;background:#fff;
-        border-radius:22px;padding:17px 18px;box-shadow:var(--shadow-card);
-        font-weight:700;line-height:1.65;
-      }
-      .area-points .pin{flex:none;width:28px;height:28px;border-radius:50%;background:var(--g-vivid);display:grid;place-items:center;margin-top:2px}
-      .area-points .pin svg{width:15px;height:15px}
-      @media (min-width:900px){ .area-grid{grid-template-columns:1.1fr .9fr;gap:48px;align-items:start} }
-
-      /* 対応エリア：全域の帯＋地域カード（市町村は開いて見る） */
-      .area-all{
-        display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 14px;
-        margin:0 0 16px;padding:14px 20px;border-radius:999px;
-        background:var(--y);color:var(--g950);text-align:center;
-        font-weight:900;font-size:clamp(24px,6.6vw,30px);line-height:1.3;
-        box-shadow:0 8px 18px rgba(242,183,5,.35);
-      }
-      .area-all span{font-size:clamp(18px,4.9vw,21px)}
-      .area-regions{display:grid;gap:12px;align-items:start}
-      @media (min-width:640px){ .area-regions{grid-template-columns:1fr 1fr} }
-      .area-region{background:#fff;border:2px solid var(--card-line);border-radius:24px;padding:16px 18px 6px;box-shadow:0 4px 14px rgba(20,83,45,.05)}
-      .area-region-name{margin:0;font-weight:900;font-size:24px;line-height:1.3;color:var(--g950);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
-      .area-region-name small{font-size:15px;font-weight:700;color:var(--g)}
-      .area-region--ask{background:var(--y-bg);border:2px dashed var(--y-deep)}
-      .area-ask{display:inline-block;background:var(--g800);color:#fff;font-size:15px;line-height:1.5;padding:2px 12px;border-radius:999px;align-self:center}
-      .area-region-pick{margin:4px 0 0;font-weight:700;font-size:17px;color:var(--ink-soft)}
-      .area-more summary{
-        list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
-        min-height:52px;font-weight:900;font-size:17px;color:var(--g800);
-      }
-      .area-more summary::-webkit-details-marker{display:none}
-      .area-more .chev{transition:transform .25s ease;color:var(--g)}
-      .area-more[open] .chev{transform:rotate(180deg)}
-      .area-more .area-chips{gap:8px;padding:2px 0 14px}
-      .area-more .area-chips li{font-size:16.5px;padding:5px 14px 5px 24px}
-
-      /* faq */
-      .faq-sec{background:var(--y-bg)}
-      .faq-list{display:grid;gap:12px;max-width:880px;position:relative;z-index:2}
-      details.faq{background:#fff;border:2px solid var(--card-line);border-radius:24px;overflow:hidden;box-shadow:0 4px 14px rgba(20,83,45,.05)}
-      details.faq summary{
-        list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;
-        padding:19px 20px;font-weight:900;font-size:17.5px;line-height:1.5;min-height:62px;color:var(--g950);
-      }
-      details.faq summary::-webkit-details-marker{display:none}
-      .faq .q{flex:none;width:33px;height:33px;border-radius:50%;background:var(--y);color:var(--g950);display:grid;place-items:center;font-size:16px;font-weight:900}
-      .faq .chev{margin-left:auto;flex:none;transition:transform .25s ease;color:var(--g)}
-      details.faq[open ] .chev{transform:rotate(180deg)}
-      .faq-a{padding:0 20px 20px 65px;color:var(--ink-soft);font-weight:500;margin:0}
-      .faq-a strong{color:var(--g900)}
-
-      /* closing */
-      .closing{position:relative;background:var(--g900);color:#fff;overflow:hidden;padding:84px 0 0}
-      .closing-grid{position:relative;display:grid;gap:8px;align-items:end}
-      .closing-copy{padding-bottom:64px}
-      .closing h2{font-weight:900;font-size:clamp(28px,7vw,42px);line-height:1.5;margin:0 0 16px}
-      .closing h2 .hl{color:var(--g950);background:var(--y);padding:0 8px;border-radius:999px;white-space:nowrap}
-      .closing p{margin:0 0 28px;color:#e2f0e0;font-weight:500;font-size:17.5px}
-      .closing-cta{display:grid;gap:12px}
-      .closing .cta-note{color:#cfe6cd;text-align:left}
-      .closing-stage{position:relative;display:flex;justify-content:center;align-items:flex-end;margin:0}
-      .closing-stage .stage-blob{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:104%;aspect-ratio:1.05}
-      .closing-stage .stage-blob .blob{background:var(--y)}
-      .closing-stage img{position:relative;z-index:1;height:410px;width:auto;max-width:88%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.3));animation:floaty 5s ease-in-out infinite alternate}
-      .closing-stage figcaption{
-        position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:16px;white-space:nowrap;
-        background:var(--g950);color:#fff;
-        font-size:13.5px;font-weight:900;padding:8px 15px;border-radius:999px;line-height:1.45;
-      }
-      @media (max-width:420px){ .closing-stage figcaption{white-space:normal;text-align:center;max-width:92%} }
-      @media (min-width:900px){
-        .closing-grid{grid-template-columns:1.12fr .88fr;gap:48px}
-        .closing-cta{grid-template-columns:1fr 1fr}
-        .closing-stage img{height:480px}
-      }
-
-      /* footer：白地＋下端に緑と黄色の丘ブロブ */
-      footer.site{background:var(--paper);color:var(--ink-soft);text-align:center;padding:52px 20px 150px;position:relative;overflow:hidden}
-      footer .f-name{font-weight:900;font-size:23px;color:var(--g900);letter-spacing:.04em;margin:0 0 6px}
-      footer p{margin:0;font-size:14px;position:relative;z-index:2}
-      footer .f-nav{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:18px 0 6px;padding:0;position:relative;z-index:2}
-      footer .f-nav a{color:var(--g800);font-weight:700;font-size:15px;text-underline-offset:4px}
-      footer .f-note{font-size:12.5px;color:#8b9a76;margin-top:14px}
-      .foot-hills{position:absolute;left:0;right:0;bottom:0;height:110px;z-index:0;pointer-events:none}
-      @media (min-width:768px){ footer.site{padding-bottom:170px} }
-
-      .fixed-bar{
-        position:fixed;left:0;right:0;bottom:0;z-index:70;
-        display:grid;grid-template-columns:1fr 1fr;gap:10px;
-        padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-        background:rgba(255,253,243,.96);border-top:3px solid var(--y);
-        box-shadow:0 -6px 20px rgba(20,83,45,.14);
-        transform:translateY(110%);transition:transform .3s ease;
-      }
-      .fixed-bar.show{transform:none}
-      .fixed-bar .btn{padding:10px 8px;font-size:16.5px;min-height:58px}
-      .fixed-bar .btn small{font-size:11.5px}
-      @media (min-width:768px){ .fixed-bar{display:none} }
-
-      .toast{
-        position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);
-        background:var(--g950);color:#fff;font-weight:700;font-size:15px;line-height:1.5;
-        padding:14px 20px;border-radius:20px;
-        border:2px solid var(--y);box-shadow:0 14px 30px rgba(0,0,0,.3);
-        opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;
-        z-index:90;max-width:min(92vw,480px);text-align:center;
-      }
-      .toast.show{opacity:1;transform:translate(-50%,0)}
-      @media (min-width:768px){ .toast{bottom:36px} }
-
-      /* ============================================================
-         GRASS THEME：草・芝生を連想させるデザイン（今回追加）
-         ・ページ全体にごく薄い草葉パターンを敷く
-         ・ヒーローと締めの足元に、風で揺れる草の穂の帯
-         ・葉っぱが漂い、見出し・バッジ・ステッカーから若葉が芽吹く
-         ・料金セクションの上端に草のフリンジ、エリア面は芝の刈り目縞
-         ============================================================ */
-      body{
-        background-color:var(--paper);
-        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M10 56c0-10 2-18 6-24-1 10-2 18-2 24z' fill='%231e8a46' fill-opacity='0.07'/%3E%3Cpath d='M34 56c1-12 4-20 9-26-2 10-3 18-3 26z' fill='%2314532d' fill-opacity='0.06'/%3E%3Cpath d='M22 56c0-7 1-12 4-17 0 7-1 12-1 17z' fill='%23f2b705' fill-opacity='0.10'/%3E%3C/svg%3E");
-      }
-      /* ヒーローの足元は芝生色へグラデーション */
-      .hero{background:linear-gradient(180deg,var(--paper) 0%,var(--paper) 74%,#eaf6dc 100%)}
-      /* --- 風で揺れる草の穂 --- */
-      @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
-      .grass-field{
-        position:absolute;left:0;right:0;bottom:0;height:66px;z-index:1;
-        display:flex;align-items:flex-end;gap:3px;padding:0 4px;
-        pointer-events:none;overflow:hidden;
-      }
-      .grass-field .blade{
-        flex:1 1 auto;min-width:6px;max-width:15px;height:var(--h,44px);
-        background:linear-gradient(180deg,var(--g-vivid),var(--g800));
-        border-radius:100% 100% 14% 14% / 170% 170% 8% 8%;
-        transform-origin:50% 100%;
-        animation:sway 3.8s ease-in-out infinite alternate;
-        animation-delay:var(--dl,0s);
-      }
-      .grass-field .blade:nth-child(even){background:linear-gradient(180deg,#57d977,var(--g));animation-duration:4.6s}
-      .grass-field .blade:nth-child(3n){background:linear-gradient(180deg,#8fe388,var(--g-vivid));animation-duration:3.2s}
-      .grass-field .blade:nth-child(5n){background:linear-gradient(180deg,var(--y-bright),#7cc24a);animation-duration:5.2s}
-      .grass-field--tall{height:92px}
-      .grass-field--tall .blade{background:linear-gradient(180deg,#6fe08a,#14532d)}
-      .grass-field--tall .blade:nth-child(even){background:linear-gradient(180deg,var(--y-bright),var(--g-vivid))}
-      .grass-field--tall .blade:nth-child(3n){background:linear-gradient(180deg,#a5ecb0,#1e8a46)}
-      /* --- 漂う葉っぱ --- */
-      @keyframes leafDrift{
-        from{transform:rotate(var(--r,24deg)) translateY(0)}
-        to{transform:rotate(42deg) translateY(-14px)}
-      }
-      .leaf{
-        position:absolute;z-index:1;pointer-events:none;
-        width:var(--s,34px);height:var(--s,34px);
-        background:linear-gradient(135deg,var(--g-vivid),var(--g800));
-        border-radius:3px 72% 4px 72%;
-        box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),0 6px 14px rgba(20,83,45,.18);
-        transform:rotate(var(--r,24deg));
-        animation:leafDrift 6s ease-in-out infinite alternate;
-      }
-      .leaf--y{background:linear-gradient(135deg,var(--y-bright),var(--y-deep))}
-      .leaf--pale{background:linear-gradient(135deg,#a5ecb0,var(--g-vivid))}
-      /* --- セクションラベルは丸ドット→葉っぱに --- */
-      .sec-label::before{
-        width:14px;height:14px;flex:none;
-        border-radius:2px 70% 3px 70%;
-        transform:rotate(-10deg);
-      }
-      /* --- 見出しの「おまかせ。」に若葉 --- */
-      .hero h1 .pop{position:relative}
-      .hero h1 .pop::after{
-        content:"";position:absolute;top:-.22em;right:-.48em;
-        width:.44em;height:.44em;
-        background:linear-gradient(135deg,var(--g-vivid),var(--g800));
-        border-radius:10% 72% 8% 72%;transform:rotate(16deg);
-        box-shadow:0 3px 8px rgba(20,83,45,.25);
-      }
-      /* --- 料金ステッカーに若葉2枚 --- */
-      .price-sticker::before{
-        content:"";position:absolute;top:-13px;right:16px;z-index:2;
-        width:27px;height:27px;
-        background:linear-gradient(135deg,var(--g-vivid),var(--g800));
-        border-radius:3px 70% 4px 70%;transform:rotate(18deg);
-        box-shadow:0 4px 8px rgba(20,83,45,.3);
-      }
-      .price-sticker::after{
-        content:"";position:absolute;top:-6px;right:40px;z-index:2;
-        width:18px;height:18px;
-        background:linear-gradient(135deg,#8fe388,var(--g-vivid));
-        border-radius:2px 70% 3px 70%;transform:rotate(-24deg);
-      }
-      /* --- 番号バッジ（理由・流れ）に芽 --- */
-      .reason-num,.step-num{position:relative}
-      .reason-num::after,.step-num::after{
-        content:"";position:absolute;top:-7px;right:-5px;z-index:2;
-        width:16px;height:16px;
-        background:linear-gradient(135deg,#57d977,var(--g800));
-        border-radius:2px 70% 3px 70%;transform:rotate(14deg);
-        border:2px solid #fff;box-shadow:0 3px 6px rgba(20,83,45,.25);
-      }
-      .step-num::after{width:14px;height:14px;top:-5px;right:-3px}
-      /* --- 流れる帯（マーキー）の上下に草の縁取り --- */
-      .marquee::before,.marquee::after{
-        content:"";position:absolute;left:0;right:0;height:12px;z-index:2;pointer-events:none;
-        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M2 12C2 7 3 3 6 0c-1 4-1 8-1 12zM10 12c0-5 1-9 4-12-1 4-1 8-1 12zM18 12c0-4 1-8 3-11 0 4 0 7 0 11z' fill='%230b3419' fill-opacity='0.4'/%3E%3C/svg%3E");
-        background-repeat:repeat-x;background-size:24px 12px;
-      }
-      .marquee::before{top:0}
-      .marquee::after{bottom:0;transform:scaleY(-1)}
-      /* --- 料金（黄色）面の上端に草のフリンジ --- */
-      .price-sec::before{
-        content:"";position:absolute;top:0;left:0;right:0;height:32px;z-index:1;pointer-events:none;
-        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='32' viewBox='0 0 36 32'%3E%3Cpath d='M3 32C3 20 5 9 10 1 8 12 8 22 8 32zM15 32c0-13 2-23 7-30-2 11-2 20-2 30zM27 32c0-10 2-19 6-25-1 9-2 17-1 25z' fill='%2314532d' fill-opacity='0.85'/%3E%3C/svg%3E");
-        background-repeat:repeat-x;background-size:36px 32px;
-      }
-      /* --- 締め（深緑）面の上端にも草のフリンジ --- */
-      .closing::before{
-        content:"";position:absolute;top:0;left:0;right:0;height:32px;z-index:1;pointer-events:none;
-        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='32' viewBox='0 0 36 32'%3E%3Cpath d='M3 32C3 20 5 9 10 1 8 12 8 22 8 32zM15 32c0-13 2-23 7-30-2 11-2 20-2 30zM27 32c0-10 2-19 6-25-1 9-2 17-1 25z' fill='%232fbf5a' fill-opacity='0.8'/%3E%3C/svg%3E");
-        background-repeat:repeat-x;background-size:36px 32px;
-      }
-      /* --- 芝生の刈り目ストライプ（薄緑のセクション面） --- */
-      .alt,.area-sec{
-        background-image:repeating-linear-gradient(90deg, rgba(30,138,70,.055) 0 84px, rgba(255,255,255,.38) 84px 168px);
-      }
-      /* --- お悩みチェックは葉っぱ型に --- */
-      .concern-list .box{border-radius:3px 62% 4px 62% / 3px 62% 4px 62%;transform:rotate(-6deg)}
-      /* --- エリアチップに小さな葉 --- */
-      .area-chips li{position:relative;padding-left:26px}
-      .area-chips li::before{
-        content:"";position:absolute;left:9px;top:50%;margin-top:-5px;
-        width:10px;height:10px;border-radius:2px 70% 3px 70%;
-        background:var(--g-vivid);transform:rotate(-8deg);
-      }
-      .area-chips li.wide::before{background:var(--y)}
-      @media (max-width:639px){
-        .grass-field{height:52px}
-        .grass-field--tall{height:72px}
-        .leaf{--s:26px}
-      }
-
-
-      /* ---------- ローディング（軽い版・最大1.2秒） ---------- */
-      .intro{display:none}
-      html.is-intro .intro{
-        display:block;position:fixed;inset:0;z-index:200;overflow:hidden;
-        background:var(--paper);cursor:pointer;
-        /* JSが動かなくても0.9秒から消え始め、1.2秒で必ず見えなくなる */
-        animation:introOut .3s ease .9s forwards;
-      }
-      .intro.out{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
-      @keyframes introOut{to{opacity:0;visibility:hidden}}
-      .intro-grass{
-        position:absolute;left:0;right:0;bottom:0;width:100%;height:min(34vh,260px);
-        transform-origin:50% 100%;transform:scaleY(0);
-        animation:introGrass .95s cubic-bezier(.3,.9,.3,1) forwards;
-      }
-      @keyframes introGrass{
-        0%{transform:scaleY(0)}
-        32%{transform:scaleY(1)}
-        44%{transform:scaleY(1)}
-        52%{transform:scaleY(.3)}
-        100%{transform:scaleY(.3)}
-      }
-      .intro-cut{
-        position:absolute;left:0;right:0;bottom:calc(min(34vh,260px) * .26);height:6px;border-radius:6px;
-        background:var(--y);box-shadow:0 0 0 2px rgba(255,255,255,.7);
-        transform-origin:0 50%;transform:scaleX(0);opacity:0;
-        animation:introCut .95s linear forwards;
-      }
-      @keyframes introCut{
-        0%,34%{transform:scaleX(0);opacity:1}
-        45%{transform:scaleX(1);opacity:1}
-        60%,100%{transform:scaleX(1);opacity:0}
-      }
-      .intro-name{
-        position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);
-        margin:0;padding:0 20px;text-align:center;
-        font-weight:900;font-size:clamp(30px,8.4vw,52px);line-height:1.3;letter-spacing:.04em;color:var(--g900);
-        opacity:0;animation:introName .95s ease-out forwards;
-      }
-      .intro-name small{display:block;margin-top:6px;font-size:clamp(12px,3.2vw,15px);font-weight:700;letter-spacing:.24em;color:var(--g)}
-      @keyframes introName{
-        0%,48%{opacity:0;transform:translateY(calc(-50% + 14px)) scale(.96)}
-        68%,100%{opacity:1;transform:translateY(-50%) scale(1)}
-      }
-      @media (prefers-reduced-motion: reduce){
-        html{scroll-behavior:auto}
-        *,*::before,*::after{animation:none !important;transition:none !important}
-        html.anim .rv{opacity:1;transform:none}
-        .marquee-track{animation:none !important;flex-wrap:wrap;width:auto}
-      }
-    </style>
+    <link rel="stylesheet" href="css/style.css" />
     <script>
       /* ローディングの表示回数の切り替え
          INTRO_EVERY_TIME = true  … ページを開くたび（再読み込みでも）毎回表示する。デザイン確認用（今はこちら）
@@ -975,15 +88,17 @@
           <span class="h-label" id="menu-label">メニュー</span>
         </button>
       </div>
-      <nav class="drawer" id="site-menu" aria-label="ページ内メニュー" hidden>
+      <nav class="drawer" id="site-menu" aria-label="サイトメニュー" hidden>
         <div class="wrap">
           <ul>
-            <li><a href="#reasons"><span class="n" aria-hidden="true">1</span>選ばれる理由<span class="arr" aria-hidden="true">›</span></a></li>
-            <li><a href="#services"><span class="n" aria-hidden="true">2</span>サービス<span class="arr" aria-hidden="true">›</span></a></li>
-            <li><a href="#price"><span class="n" aria-hidden="true">3</span>料金<span class="arr" aria-hidden="true">›</span></a></li>
-            <li><a href="#area"><span class="n" aria-hidden="true">4</span>対応エリア<span class="arr" aria-hidden="true">›</span></a></li>
-            <li><a href="#flow"><span class="n" aria-hidden="true">5</span>ご依頼の流れ<span class="arr" aria-hidden="true">›</span></a></li>
-            <li><a href="#faq"><span class="n" aria-hidden="true">6</span>よくある質問<span class="arr" aria-hidden="true">›</span></a></li>
+            <li><a href="reasons.html"><span class="n" aria-hidden="true">1</span>選ばれる理由<span class="arr" aria-hidden="true">›</span></a></li>
+            <li><a href="services.html"><span class="n" aria-hidden="true">2</span>サービス<span class="arr" aria-hidden="true">›</span></a></li>
+            <li><a href="price.html"><span class="n" aria-hidden="true">3</span>料金<span class="arr" aria-hidden="true">›</span></a></li>
+            <li><a href="area.html"><span class="n" aria-hidden="true">4</span>対応エリア<span class="arr" aria-hidden="true">›</span></a></li>
+            <li><a href="flow.html"><span class="n" aria-hidden="true">5</span>ご依頼の流れ<span class="arr" aria-hidden="true">›</span></a></li>
+            <li><a href="faq.html"><span class="n" aria-hidden="true">6</span>よくある質問<span class="arr" aria-hidden="true">›</span></a></li>
+            <li><a href="blog.html"><span class="n" aria-hidden="true">7</span>ブログ<span class="arr" aria-hidden="true">›</span></a></li>
+            <li><a href="company.html"><span class="n" aria-hidden="true">8</span>会社案内<span class="arr" aria-hidden="true">›</span></a></li>
           </ul>
         </div>
       </nav>
@@ -1056,10 +171,10 @@
       </div>
 
       <!-- MARQUEE：地域密着の流れる帯 -->
-      <div class="marquee" aria-label="対応エリアの概要：沖縄県内、地域密着で対応します。那覇市、うるま市、沖縄市、宜野湾市、浦添市、豊見城市、糸満市、名護市、南城市ほか">
+      <div class="marquee" aria-label="対応エリア：沖縄本島の全26市町村に対応します。那覇市、浦添市、豊見城市、糸満市、南城市、西原町、与那原町、南風原町、八重瀬町、宜野湾市、沖縄市、うるま市、北谷町、北中城村、中城村、嘉手納町、読谷村、恩納村、金武町、宜野座村、名護市、本部町、今帰仁村、大宜味村、東村、国頭村">
         <div class="marquee-track" aria-hidden="true">
-          <span>沖縄県内、<b>地域密着</b>で対応します <i></i> 那覇市 <i></i> うるま市 <i></i> 沖縄市 <i></i> 宜野湾市 <i></i> 浦添市 <i></i> 豊見城市 <i></i> 糸満市 <i></i> 名護市 <i></i> 南城市 <i></i> ほか県内各地域も、まずはご相談ください <i></i></span>
-          <span>沖縄県内、<b>地域密着</b>で対応します <i></i> 那覇市 <i></i> うるま市 <i></i> 沖縄市 <i></i> 宜野湾市 <i></i> 浦添市 <i></i> 豊見城市 <i></i> 糸満市 <i></i> 名護市 <i></i> 南城市 <i></i> ほか県内各地域も、まずはご相談ください <i></i></span>
+          <span>沖縄本島、<b>全26市町村</b>に対応します <i></i> 那覇市 <i></i> 浦添市 <i></i> 豊見城市 <i></i> 糸満市 <i></i> 南城市 <i></i> 西原町 <i></i> 与那原町 <i></i> 南風原町 <i></i> 八重瀬町 <i></i> 宜野湾市 <i></i> 沖縄市 <i></i> うるま市 <i></i> 北谷町 <i></i> 北中城村 <i></i> 中城村 <i></i> 嘉手納町 <i></i> 読谷村 <i></i> 恩納村 <i></i> 金武町 <i></i> 宜野座村 <i></i> 名護市 <i></i> 本部町 <i></i> 今帰仁村 <i></i> 大宜味村 <i></i> 東村 <i></i> 国頭村 <i></i></span>
+          <span>沖縄本島、<b>全26市町村</b>に対応します <i></i> 那覇市 <i></i> 浦添市 <i></i> 豊見城市 <i></i> 糸満市 <i></i> 南城市 <i></i> 西原町 <i></i> 与那原町 <i></i> 南風原町 <i></i> 八重瀬町 <i></i> 宜野湾市 <i></i> 沖縄市 <i></i> うるま市 <i></i> 北谷町 <i></i> 北中城村 <i></i> 中城村 <i></i> 嘉手納町 <i></i> 読谷村 <i></i> 恩納村 <i></i> 金武町 <i></i> 宜野座村 <i></i> 名護市 <i></i> 本部町 <i></i> 今帰仁村 <i></i> 大宜味村 <i></i> 東村 <i></i> 国頭村 <i></i></span>
         </div>
       </div>
 
@@ -1086,6 +201,7 @@
                 <li class="rv" data-d="2"><span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5 10 18 19.5 6.5" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>空き地を整えておきたい。近所の目が気になる</li>
                 <li class="rv" data-d="3"><span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5 10 18 19.5 6.5" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>県外に住んでいて、沖縄の土地を管理できない</li>
                 <li class="rv" data-d="4"><span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5 10 18 19.5 6.5" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>台風で倒れた木を、早く片付けたい</li>
+                <li class="rv" data-d="5"><span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5 10 18 19.5 6.5" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>シーミーやお盆の前に、お墓まわりの草をきれいにしたい</li>
               </ul>
               <p class="concerns-foot rv">ひとつでも当てはまったら、<br />まずは<span>無料見積もり</span>からどうぞ。</p>
             </div>
@@ -1144,6 +260,7 @@
               <figcaption>大木・高木の伐採にも対応</figcaption>
             </figure>
           </div>
+          <p class="more-link rv"><a href="reasons.html">選ばれる理由をくわしく見る ›</a></p>
         </div>
       </section>
 
@@ -1203,11 +320,19 @@
               <h3>倒木処理</h3>
               <p>台風後の倒木・枝折れの片付けをお急ぎで</p>
             </li>
+            <li class="rv service-wide">
+              <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V10a5 5 0 0 1 10 0v10"/><path d="M4 20h16"/><path d="M10 11h4M12 9v5"/></svg></span>
+              <div>
+                <h3>お墓の草刈り・清掃</h3>
+                <p>シーミー（清明祭）やお盆の前に。お墓まわりの草刈り・草むしり・落ち葉の片付けをおまかせください。遠方にお住まいの方には作業後の写真報告も行います</p>
+              </div>
+            </li>
           </ul>
           <figure class="service-photo rv">
             <img src="images/bise-fukugi.webp" alt="本部町・備瀬のフクギ並木に続く、掃き清められた砂の道" loading="lazy" />
             <figcaption>刈るだけじゃなく、綺麗な仕上がりを大切にしています</figcaption>
           </figure>
+          <p class="more-link rv"><a href="services.html">サービスをくわしく見る ›</a></p>
         </div>
       </section>
 
@@ -1271,6 +396,7 @@
               <p class="sec-label">料金案内</p>
               <h2 id="price-h">わかりやすい料金が、<br />安心の理由です</h2>
               <p>金額はすべて最初から明示。現場の状況で変わる場合は、作業前のお見積もりで確定してお伝えします。</p>
+              <p class="price-nofee">追加料金は一切発生しません。</p>
             </div>
             <div class="price-stage rv" data-d="1">
               <img src="images/price-staff.webp" alt="料金を案内するように手を差し出すスタッフ" loading="lazy" />
@@ -1299,14 +425,16 @@
             <article class="price-card rv" data-d="2">
               <img class="photo" src="images/price-truck.webp" alt="草木やゴミを運ぶ白い軽トラック" loading="lazy" />
               <div class="price-body">
-                <h3 class="price-name">草木・ゴミの収集運搬</h3>
+                <h3 class="price-name">ゴミの収集運搬</h3>
                 <p class="price-main"><span class="price-num">14,800</span><span class="price-unit">円 ／ 軽トラ1台</span></p>
                 <p class="price-tax">税込価格です</p>
-                <p class="price-desc">刈った草木の処分もおまかせください。草刈り・伐採と同時にご依頼いただくと、まとめてお得になります。</p>
+                <p class="price-desc">ゴミの回収・処分もおまかせください。草刈り・伐採と同時にご依頼いただくと、まとめてお得になります。</p>
+                <p class="price-nofee">追加料金は一切発生しません。</p>
               </div>
             </article>
           </div>
-          <p class="price-note rv">費用はわかりやすく、見積もりで確定してお伝えします。<small>見積もり・現場確認は無料です。他社の見積もりとの比較も大歓迎です。</small></p>
+          <p class="price-note rv">費用はわかりやすく、見積もりで確定してお伝えします。<small>見積もり・現場確認は無料です。他社の見積もりとの比較も大歓迎です。</small><span class="price-nofee" style="display:block">※追加料金は一切発生しません。</span></p>
+          <p class="more-link rv"><a href="price.html">料金をくわしく見る ›</a></p>
         </div>
       </section>
 
@@ -1323,6 +451,7 @@
             <figure class="rv" data-d="1">
               <img src="images/flow-staff.webp" alt="笑顔で流れを指差して案内するスタッフ" loading="lazy" />
             </figure>
+            <p class="more-link rv"><a href="flow.html">ご依頼の流れをくわしく見る ›</a></p>
           </div>
           <ol class="flow-list">
             <li class="rv">
@@ -1350,7 +479,7 @@
               <span class="step-num">4</span>
               <div>
                 <h3>作業・処分まで一括</h3>
-                <p>自社スタッフが作業します。刈った草・伐った木の処分まで、まとめておまかせください。</p>
+                <p>地元スタッフが、最初から最後まで一貫して対応します。地元スタッフが、見積もりから作業まで一貫して対応します。刈った草・伐った木の処分まで、まとめておまかせください。</p>
               </div>
             </li>
             <li class="rv" data-d="2">
@@ -1372,18 +501,18 @@
           <div class="sec-head rv">
             <p class="sec-label">対応エリア</p>
             <h2 id="area-h">沖縄県内、ご近所感覚で駆けつけます</h2>
-            <p>沖縄本島の全26市町村に対応。離島はご相談ください。土地勘のある地元スタッフだから、沖縄特有の草木の伸び方や台風後の状況にも慣れています。</p>
+            <p>沖縄本島の全26市町村に対応。土地勘のある地元スタッフだから、沖縄特有の草木の伸び方や台風後の状況にも慣れています。</p>
           </div>
           <div class="area-grid">
             <div>
-              <p class="area-all rv">沖縄本島全域<span>26市町村すべて対応・離島は要相談</span></p>
+              <p class="area-all rv">沖縄本島全域<span>26市町村すべて対応</span></p>
               <div class="area-regions">
                 <div class="area-region rv">
                   <p class="area-region-name">北部<small>本島北部</small></p>
                   <p class="area-region-pick">名護市・本部町 など</p>
                   <details class="area-more">
                     <summary>全6市町村を見る<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-                    <ul class="area-chips"><li>名護市</li><li>国頭村</li><li>大宜味村</li><li>東村</li><li>今帰仁村</li><li>本部町</li></ul>
+                    <ul class="area-chips"><li><a href="blog/area.html?city=名護市">名護市</a></li><li><a href="blog/area.html?city=国頭村">国頭村</a></li><li><a href="blog/area.html?city=大宜味村">大宜味村</a></li><li><a href="blog/area.html?city=東村">東村</a></li><li><a href="blog/area.html?city=今帰仁村">今帰仁村</a></li><li><a href="blog/area.html?city=本部町">本部町</a></li></ul>
                   </details>
                 </div>
                 <div class="area-region rv" data-d="1">
@@ -1391,7 +520,7 @@
                   <p class="area-region-pick">沖縄市・うるま市 など</p>
                   <details class="area-more">
                     <summary>全11市町村を見る<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-                    <ul class="area-chips"><li>沖縄市</li><li>うるま市</li><li>宜野湾市</li><li>恩納村</li><li>宜野座村</li><li>金武町</li><li>読谷村</li><li>嘉手納町</li><li>北谷町</li><li>北中城村</li><li>中城村</li></ul>
+                    <ul class="area-chips"><li><a href="blog/area.html?city=沖縄市">沖縄市</a></li><li><a href="blog/area.html?city=うるま市">うるま市</a></li><li><a href="blog/area.html?city=宜野湾市">宜野湾市</a></li><li><a href="blog/area.html?city=恩納村">恩納村</a></li><li><a href="blog/area.html?city=宜野座村">宜野座村</a></li><li><a href="blog/area.html?city=金武町">金武町</a></li><li><a href="blog/area.html?city=読谷村">読谷村</a></li><li><a href="blog/area.html?city=嘉手納町">嘉手納町</a></li><li><a href="blog/area.html?city=北谷町">北谷町</a></li><li><a href="blog/area.html?city=北中城村">北中城村</a></li><li><a href="blog/area.html?city=中城村">中城村</a></li></ul>
                   </details>
                 </div>
                 <div class="area-region rv" data-d="2">
@@ -1399,19 +528,11 @@
                   <p class="area-region-pick">那覇市・糸満市 など</p>
                   <details class="area-more">
                     <summary>全9市町村を見る<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-                    <ul class="area-chips"><li>那覇市</li><li>浦添市</li><li>糸満市</li><li>豊見城市</li><li>南城市</li><li>西原町</li><li>与那原町</li><li>南風原町</li><li>八重瀬町</li></ul>
-                  </details>
-                </div>
-                <div class="area-region area-region--ask rv" data-d="3">
-                  <p class="area-region-name">離島<span class="area-ask">要相談</span><small>宮古・八重山・周辺の島々</small></p>
-                  <p class="area-region-pick">宮古島市・石垣市 など。対応できるかどうか、まずはお問い合わせください。</p>
-                  <details class="area-more">
-                    <summary>全15市町村を見る<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-                    <ul class="area-chips"><li>宮古島市</li><li>多良間村</li><li>石垣市</li><li>竹富町</li><li>与那国町</li><li>久米島町</li><li>伊江村</li><li>伊平屋村</li><li>伊是名村</li><li>渡嘉敷村</li><li>座間味村</li><li>粟国村</li><li>渡名喜村</li><li>南大東村</li><li>北大東村</li></ul>
+                    <ul class="area-chips"><li><a href="blog/area.html?city=那覇市">那覇市</a></li><li><a href="blog/area.html?city=浦添市">浦添市</a></li><li><a href="blog/area.html?city=糸満市">糸満市</a></li><li><a href="blog/area.html?city=豊見城市">豊見城市</a></li><li><a href="blog/area.html?city=南城市">南城市</a></li><li><a href="blog/area.html?city=西原町">西原町</a></li><li><a href="blog/area.html?city=与那原町">与那原町</a></li><li><a href="blog/area.html?city=南風原町">南風原町</a></li><li><a href="blog/area.html?city=八重瀬町">八重瀬町</a></li></ul>
                   </details>
                 </div>
               </div>
-              <p class="area-note">※見積もり・現場確認の際に、場所をお知らせください。</p>
+              <p class="area-note">※市町村名を押すと、その地域の施工事例が見られます。<br />※見積もり・現場確認の際に、場所をお知らせください。</p>
             </div>
             <ul class="area-points">
               <li class="rv"><span class="pin"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z" fill="#fff"/><circle cx="12" cy="10.4" r="2.3" fill="#1e8a46"/></svg></span>県外にお住まいの方の、沖縄の空き地・空き家管理にも対応。写真報告で様子をお伝えします</li>
@@ -1419,6 +540,7 @@
               <li class="rv" data-d="2"><span class="pin"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z" fill="#fff"/><circle cx="12" cy="10.4" r="2.3" fill="#1e8a46"/></svg></span>ご近所へのご挨拶や作業音への配慮など、地元ならではの気配りを大切にしています</li>
             </ul>
           </div>
+          <p class="more-link rv"><a href="area.html">対応エリアをくわしく見る ›</a></p>
         </div>
       </section>
 
@@ -1456,7 +578,95 @@
               </summary>
               <p class="faq-a"><strong>大歓迎です。</strong>自社施工で仲介マージンがない分、価格には自信があります。他社のお見積もり書をお持ちの方は、ぜひ見せてください。</p>
             </details>
+            <details class="faq rv" data-d="4">
+              <summary><span class="q">Q</span>お墓の草刈りもお願いできますか？
+                <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
+              </summary>
+              <p class="faq-a"><strong>もちろんです。</strong>シーミー（清明祭）やお盆の前など、お墓まわりの草刈り・草むしり・落ち葉の片付けを行います。遠方にお住まいの方には、作業前後の写真をLINEでお送りします。</p>
+            </details>
+            <details class="faq rv" data-d="5">
+              <summary><span class="q">Q</span>お墓の草刈りの料金はいくらですか？
+                <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
+              </summary>
+              <p class="faq-a"><strong>お墓の広さと草の状態で決まります。</strong>お墓の写真をLINEで送っていただければ、無料でお見積もりします。金額はお見積もりで確定してお伝えし、追加料金は一切発生しません。</p>
+            </details>
+            <details class="faq rv" data-d="5">
+              <summary><span class="q">Q</span>毎年のシーミーやお盆の前に、定期的にお願いできますか？
+                <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
+              </summary>
+              <p class="faq-a"><strong>はい、ご相談ください。</strong>シーミー（清明祭）やお盆の前など、ご希望の時期に合わせてお墓まわりの草刈りを行います。県外にお住まいで、なかなかお墓に行けない方にもおすすめです。</p>
+            </details>
           </div>
+          <p class="more-link rv"><a href="faq.html">よくある質問をもっと見る ›</a></p>
+        </div>
+      </section>
+
+      <!-- BLOG：ブログ記事 -->
+      <section id="blog" aria-labelledby="blog-h">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="sec-label">ブログ</p>
+            <h2 id="blog-h">草刈り・伐採のお役立ち情報</h2>
+            <p>お庭やお墓、空き地のお手入れに役立つ情報をお届けします。</p>
+          </div>
+          <ul class="blog-grid">
+            <li class="rv">
+              <a href="blog/ohaka-kusakari.html">
+                <img src="images/hinpun-gajumaru.webp" alt="" loading="lazy" />
+                <div class="blog-body">
+                  <span class="blog-cat">お墓</span>
+                  <h3>シーミー・お盆の前に。お墓まわりの草刈りを頼むときのポイント</h3>
+                  <p>沖縄のお墓は敷地が広く、草が伸びるのも早いもの。依頼するタイミングと、写真で見積もりをとる方法をご紹介します。</p>
+                  <span class="blog-more">記事を読む ›</span>
+                </div>
+              </a>
+            </li>
+            <li class="rv" data-d="1">
+              <a href="blog/taifu-mae-teire.html">
+                <img src="images/price-bassai.webp" alt="" loading="lazy" />
+                <div class="blog-body">
+                  <span class="blog-cat">伐採・剪定</span>
+                  <h3>台風シーズンの前にやっておきたい、庭木の手入れ</h3>
+                  <p>倒木や枝折れの被害を減らすために、台風が来る前に確認しておきたい木のチェックポイントをまとめました。</p>
+                  <span class="blog-more">記事を読む ›</span>
+                </div>
+              </a>
+            </li>
+            <li class="rv" data-d="2">
+              <a href="blog/akichi-kanri.html">
+                <img src="images/case-yard-after-1.webp" alt="" loading="lazy" />
+                <div class="blog-body">
+                  <span class="blog-cat">空き地管理</span>
+                  <h3>県外にお住まいの方へ。沖縄の空き地の草刈り、どのくらいの頻度が必要？</h3>
+                  <p>暖かい沖縄では、草が一年中伸び続けます。空き地をきれいに保つための草刈りの目安と、遠方からの管理方法です。</p>
+                  <span class="blog-more">記事を読む ›</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+          <p class="blog-area-link rv"><a href="blog/area.html">市町村から施工事例を探す ›</a>　<a href="blog.html">ブログ一覧へ ›</a></p>
+        </div>
+      </section>
+
+      <!-- COMPANY：会社案内 -->
+      <section class="alt" id="company" aria-labelledby="company-h">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="sec-label">会社案内</p>
+            <h2 id="company-h">沖縄伐採センターについて</h2>
+            <p>沖縄で草刈り10年以上の地元スタッフが、見積もりから作業・処分・写真報告まで一貫して対応します。</p>
+          </div>
+          <dl class="company-table rv">
+            <div><dt>屋号</dt><dd>沖縄伐採センター</dd></div>
+            <div><dt>代表者</dt><dd class="tbd">準備中</dd></div>
+            <div><dt>所在地</dt><dd class="tbd">準備中</dd></div>
+            <div><dt>電話番号</dt><dd class="tbd">準備中</dd></div>
+            <div><dt>LINE</dt><dd class="tbd">準備中</dd></div>
+            <div><dt>営業時間</dt><dd class="tbd">準備中</dd></div>
+            <div><dt>事業内容</dt><dd>草刈り・草むしり／伐採・特殊伐採／剪定／抜根／防草シート・除草対策／空き地・空き家管理／倒木処理／お墓の草刈り・清掃／ゴミの収集運搬</dd></div>
+            <div><dt>対応エリア</dt><dd>沖縄本島全域（26市町村）</dd></div>
+          </dl>
+          <p class="more-link rv"><a href="company.html">会社案内をくわしく見る ›</a></p>
         </div>
       </section>
 
@@ -1499,12 +709,14 @@
       <p class="f-name">沖縄伐採センター</p>
       <p>沖縄の草刈り・伐採・空き地管理</p>
       <ul class="f-nav">
-        <li><a href="#reasons">選ばれる理由</a></li>
-        <li><a href="#services">サービス</a></li>
-        <li><a href="#price">料金</a></li>
-        <li><a href="#area">対応エリア</a></li>
-        <li><a href="#flow">ご依頼の流れ</a></li>
-        <li><a href="#faq">よくある質問</a></li>
+        <li><a href="reasons.html">選ばれる理由</a></li>
+        <li><a href="services.html">サービス</a></li>
+        <li><a href="price.html">料金</a></li>
+        <li><a href="area.html">対応エリア</a></li>
+        <li><a href="flow.html">ご依頼の流れ</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="blog.html">ブログ</a></li>
+        <li><a href="company.html">会社案内</a></li>
       </ul>
       <p style="margin-top:14px">© 沖縄伐採センター</p>
       <svg class="foot-hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
@@ -1533,100 +745,6 @@
 
     <div class="toast" id="toast" role="status">電話番号・LINE公式アカウントは準備中です。<br />こちらはデザイン確認用のボタンです。</div>
 
-    <script>
-      (function () {
-        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        /* --- placeholder buttons：準備中トースト --- */
-        var toast = document.getElementById('toast');
-        var timer = null;
-        function showToast() {
-          toast.classList.add('show');
-          if (timer) clearTimeout(timer);
-          timer = setTimeout(function () { toast.classList.remove('show'); }, 3200);
-        }
-        var buttons = document.querySelectorAll('.js-placeholder');
-        for (var i = 0; i < buttons.length; i++) {
-          buttons[i].addEventListener('click', showToast);
-        }
-
-        /* --- fixed bar --- */
-        var bar = document.querySelector('.fixed-bar');
-        function onBarScroll() {
-          if (window.scrollY > 140) bar.classList.add('show');
-          else bar.classList.remove('show');
-        }
-        window.addEventListener('scroll', onBarScroll, { passive: true });
-        onBarScroll();
-
-        /* --- hamburger menu --- */
-        var menuBtn = document.getElementById('menu-btn');
-        var menu = document.getElementById('site-menu');
-        var menuLabel = document.getElementById('menu-label');
-        function setMenu(open) {
-          menu.hidden = !open;
-          menu.classList.toggle('open', open);
-          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          menuBtn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
-          menuLabel.textContent = open ? '閉じる' : 'メニュー';
-        }
-        menuBtn.addEventListener('click', function () {
-          setMenu(!menu.classList.contains('open'));
-        });
-        var menuLinks = menu.querySelectorAll('a');
-        for (var m = 0; m < menuLinks.length; m++) {
-          menuLinks[m].addEventListener('click', function () { setMenu(false); });
-        }
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && menu.classList.contains('open')) {
-            setMenu(false);
-            menuBtn.focus();
-          }
-        });
-        document.addEventListener('click', function (e) {
-          if (menu.classList.contains('open') && !e.target.closest('header.site')) {
-            setMenu(false);
-          }
-        });
-
-        if (reduceMotion) return;
-
-        /* --- scroll reveal（ふわりと現れる） --- */
-        var revealEls = document.querySelectorAll('.rv');
-        if ('IntersectionObserver' in window) {
-          document.documentElement.classList.add('anim');
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (e.isIntersecting) {
-                e.target.classList.add('in');
-                io.unobserve(e.target);
-              }
-            });
-          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-          revealEls.forEach(function (el) { io.observe(el); });
-        }
-
-        /* --- blob parallax（スクロールでゆっくり漂う） --- */
-        var paras = Array.prototype.slice.call(document.querySelectorAll('.para[data-speed]'));
-        if (paras.length) {
-          var ticking = false;
-          function updateParallax() {
-            ticking = false;
-            var vh = window.innerHeight;
-            paras.forEach(function (el) {
-              var r = el.parentElement.getBoundingClientRect();
-              if (r.bottom < -200 || r.top > vh + 200) return;
-              var progress = (r.top + r.height / 2 - vh / 2) * parseFloat(el.getAttribute('data-speed'));
-              el.style.transform = 'translate3d(0,' + progress.toFixed(1) + 'px,0)';
-            });
-          }
-          window.addEventListener('scroll', function () {
-            if (!ticking) { ticking = true; requestAnimationFrame(updateParallax); }
-          }, { passive: true });
-          window.addEventListener('resize', updateParallax);
-          updateParallax();
-        }
-      })();
-    </script>
+    <script src="js/main.js"></script>
   </body>
 </html>
