@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=20261204" />
   </head>
   <body>
     <header class="site">
@@ -21,10 +21,10 @@
         </a>
         <div class="header-right">
           <span class="free-badge">見積もり・現場確認<br />無料</span>
-          <button type="button" class="btn btn-phone btn-header js-placeholder">
+          <a href="tel:0120685077" class="btn btn-phone btn-header">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 3.2c.5-.1 1 .2 1.3.7l1.3 2.6c.2.5.1 1-.2 1.4L7.6 9.6a13.6 13.6 0 0 0 6.8 6.8l1.7-1.4c.4-.3.9-.4 1.4-.2l2.6 1.3c.5.3.8.8.7 1.3l-.4 2.4c-.1.6-.6 1-1.2 1C11.3 20.4 3.6 12.7 3.2 4.4c0-.6.4-1.1 1-1.2l2.4 0Z"/></svg>
-            <span>電話で相談<span class="num"> 0120-XXX-XXX</span></span>
-          </button>
+            <span>電話で相談<span class="num"> 0120-685-077</span></span>
+          </a>
         </div>
         <button type="button" class="hamburger" id="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="メニューを開く">
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -56,6 +56,7 @@
           <h1>サービス一覧</h1>
           <p class="lead">草刈りから特殊伐採、お墓の草刈り、ゴミの収集運搬まで。お庭と土地のことなら、まとめておまかせください。</p>
           <ul class="page-toc"><li><a href="#s-kusakari">草刈り・草むしり</a></li><li><a href="#s-bassai">伐採</a></li><li><a href="#s-tokushu">特殊伐採</a></li><li><a href="#s-sentei">剪定</a></li><li><a href="#s-bakkon">抜根</a></li><li><a href="#s-bousou">防草シート・除草対策</a></li><li><a href="#s-akichi">空き地・空き家管理</a></li><li><a href="#s-toboku">倒木処理</a></li><li><a href="#s-ohaka">お墓の草刈り・清掃</a></li><li><a href="#s-gomi">ゴミの収集運搬</a></li></ul>
+          <img class="page-hero-staff" src="images/page-hero-staff.webp" alt="下を指差して案内する地元スタッフ" width="500" height="363" />
         </div>
       </div>
 
@@ -113,9 +114,17 @@
               </div>
             </li>
           </ul>
-          <figure class="service-photo rv">
-            <img src="images/bise-fukugi.webp" alt="本部町・備瀬のフクギ並木に続く、掃き清められた砂の道" loading="lazy" />
-            <figcaption>刈るだけじゃなく、綺麗な仕上がりを大切にしています</figcaption>
+          <figure class="finish-banner rv">
+            <div class="finish-slides" aria-hidden="true">
+              <img src="images/case-yard-after-1.webp" alt="" loading="lazy" />
+              <img src="images/case-slope-after.webp" alt="" loading="lazy" />
+              <img src="images/case-side-after.webp" alt="" loading="lazy" />
+              <img src="images/case-yard-after-2.webp" alt="" loading="lazy" />
+            </div>
+            <figcaption class="finish-copy">
+              <span class="finish-kicker">私たちのこだわり</span>
+              <strong class="finish-title">刈るだけじゃない。<br /><em>仕上がりの美しさ</em>で勝負します。</strong>
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -193,10 +202,10 @@
             <h2 id="closing-h" class="rv">伸びすぎた草、気になるあの木。<br />まずは<span class="hl">写真を送るだけ</span>。</h2>
             <p class="rv" data-d="1">見積もり・現場確認は無料です。沖縄で草刈り10年以上の地元スタッフが、見積もりから作業・処分・写真報告まで、徹底的にサポートします。</p>
             <div class="closing-cta rv" data-d="2">
-              <button type="button" class="btn btn-phone btn-block js-placeholder">
+              <a href="tel:0120685077" class="btn btn-phone btn-block">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 3.2c.5-.1 1 .2 1.3.7l1.3 2.6c.2.5.1 1-.2 1.4L7.6 9.6a13.6 13.6 0 0 0 6.8 6.8l1.7-1.4c.4-.3.9-.4 1.4-.2l2.6 1.3c.5.3.8.8.7 1.3l-.4 2.4c-.1.6-.6 1-1.2 1C11.3 20.4 3.6 12.7 3.2 4.4c0-.6.4-1.1 1-1.2l2.4 0Z"/></svg>
-                <span>電話で無料見積もり<small>0120-XXX-XXX（番号は準備中）</small></span>
-              </button>
+                <span>電話で無料見積もり<small>0120-685-077（24時間受付）</small></span>
+              </a>
               <button type="button" class="btn btn-line btn-block js-placeholder">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5C6.2 3.5 1.5 7.3 1.5 12c0 2.7 1.6 5.1 4.1 6.7-.1.7-.5 2.1-1.2 3-.2.3 0 .7.4.6 1-.1 3-.7 4.1-1.4 1 .3 2 .4 3.1.4 5.8 0 10.5-3.8 10.5-8.5S17.8 3.5 12 3.5Zm-5.4 9.9c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Z"/></svg>
                 <span>LINEで写真見積もり<small>写真を送るだけ（準備中）</small></span>
@@ -240,18 +249,18 @@
     </footer>
 
     <div class="fixed-bar" role="navigation" aria-label="お問い合わせ">
-      <button type="button" class="btn btn-phone js-placeholder">
+      <a href="tel:0120685077" class="btn btn-phone">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6.6 3.2c.5-.1 1 .2 1.3.7l1.3 2.6c.2.5.1 1-.2 1.4L7.6 9.6a13.6 13.6 0 0 0 6.8 6.8l1.7-1.4c.4-.3.9-.4 1.4-.2l2.6 1.3c.5.3.8.8.7 1.3l-.4 2.4c-.1.6-.6 1-1.2 1C11.3 20.4 3.6 12.7 3.2 4.4c0-.6.4-1.1 1-1.2l2.4 0Z"/></svg>
-        <span>電話する<small>番号は準備中</small></span>
-      </button>
+        <span>電話する<small>24時間受付</small></span>
+      </a>
       <button type="button" class="btn btn-line js-placeholder">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 3.5C6.2 3.5 1.5 7.3 1.5 12c0 2.7 1.6 5.1 4.1 6.7-.1.7-.5 2.1-1.2 3-.2.3 0 .7.4.6 1-.1 3-.7 4.1-1.4 1 .3 2 .4 3.1.4 5.8 0 10.5-3.8 10.5-8.5S17.8 3.5 12 3.5Zm-5.4 9.9c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Z"/></svg>
         <span>LINEで相談<small>アカウント準備中</small></span>
       </button>
     </div>
 
-    <div class="toast" id="toast" role="status">電話番号・LINE公式アカウントは準備中です。<br />こちらはデザイン確認用のボタンです。</div>
+    <div class="toast" id="toast" role="status">LINE公式アカウントは準備中です。<br />こちらはデザイン確認用のボタンです。</div>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261204"></script>
   </body>
 </html>

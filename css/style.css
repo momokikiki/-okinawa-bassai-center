@@ -445,8 +445,18 @@ section{padding:84px 0;overflow:hidden}
 .reason p{margin:0;color:var(--ink-soft);font-weight:500}
 .reason p strong{color:var(--g900)}
 .reason--hero{display:grid;gap:8px 24px}
-.reason--hero figure{margin:0;display:flex;align-items:flex-end;justify-content:center;background:var(--g-soft);border-radius:58% 42% 55% 45% / 14% 14% 16% 16%;overflow:hidden}
-.reason--hero figure img{height:196px;width:auto;max-width:92%;object-fit:contain;padding-top:14px;filter:drop-shadow(0 8px 10px rgba(20,83,45,.18))}
+.reason--hero figure{margin:0;position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:270px;background:var(--g-soft) url(../images/reasons-bg-cane.webp) center 40%/cover no-repeat;border-radius:58% 42% 55% 45% / 14% 14% 16% 16%;overflow:hidden}
+/* スタッフは腰で切れた写真なので、切れ目をカードの下端にそろえて隠す（草は重ねない） */
+.reason--hero figure img{position:relative;z-index:1;height:250px;width:auto;max-width:96%;object-fit:contain;margin-bottom:-16px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.3))}
+/* 下からスタッフが飛び出すアニメーション（スタッフが画面に入ってから再生） */
+html.anim .reason--hero figure img{transform:translateY(110%)}
+html.anim .reason--hero figure.up img{animation:staffRise 1s ease-out forwards}
+@keyframes staffRise{
+  0%{transform:translateY(110%)}
+  65%{transform:translateY(-4%)}
+  82%{transform:translateY(1.5%)}
+  100%{transform:translateY(0)}
+}
 @media (min-width:760px){
   .reason-list{grid-template-columns:1fr 1fr}
   .reason:first-child{grid-column:1 / -1}
@@ -479,6 +489,30 @@ section{padding:84px 0;overflow:hidden}
   font-size:13.5px;font-weight:900;padding:7px 14px;border-radius:999px;line-height:1.45;
 }
 @media (min-width:900px){ .service-grid{grid-template-columns:repeat(4,1fr);gap:16px} .service-photo img{height:320px} }
+
+/* こだわりバナー：実際の作業後写真をスライド表示し、中央に強いコピー */
+.finish-banner{margin:34px 0 0;position:relative;z-index:2;height:340px;border-radius:26px 60px 26px 60px;overflow:hidden;box-shadow:0 18px 40px rgba(11,52,25,.3);display:grid;place-items:center;text-align:center;isolation:isolate}
+.finish-slides{position:absolute;inset:0;z-index:-2}
+.finish-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:finishSlide 20s infinite}
+.finish-slides img:nth-child(1){animation-delay:0s}
+.finish-slides img:nth-child(2){animation-delay:5s}
+.finish-slides img:nth-child(3){animation-delay:10s}
+.finish-slides img:nth-child(4){animation-delay:15s}
+@keyframes finishSlide{
+  0%{opacity:0;transform:scale(1.12) translateX(2%)}
+  5%{opacity:1}
+  25%{opacity:1}
+  32%{opacity:0;transform:scale(1) translateX(-2%)}
+  100%{opacity:0;transform:scale(1) translateX(-2%)}
+}
+.finish-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(11,52,25,.5) 0%,rgba(11,52,25,.7) 100%)}
+.finish-banner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--y)}
+.finish-copy{padding:24px 18px;color:#fff;display:grid;gap:10px;justify-items:center}
+.finish-kicker{display:inline-block;background:var(--y);color:var(--g950);font-weight:900;font-size:14px;letter-spacing:.08em;padding:4px 16px;border-radius:999px}
+.finish-title{font-size:clamp(26px,7vw,46px);font-weight:900;line-height:1.35;text-shadow:0 3px 14px rgba(0,0,0,.45)}
+.finish-title em{font-style:normal;color:var(--y);background:linear-gradient(transparent 70%,rgba(255,217,26,.35) 70%)}
+@media (min-width:900px){ .finish-banner{height:440px} }
+@media (prefers-reduced-motion: reduce){ .finish-slides img{animation:none} .finish-slides img:first-child{opacity:1} }
 
 /* cases：施工事例（ビフォーアフター） */
 .case-list{display:grid;gap:26px;position:relative;z-index:2}
@@ -922,6 +956,13 @@ html.is-intro .intro{
 .page-hero .crumb a{color:inherit}
 .page-hero h1{font-weight:900;font-size:clamp(30px,7.5vw,46px);line-height:1.4;margin:0;color:var(--g950)}
 .page-hero .lead{margin:14px 0 0;font-size:17.5px;color:var(--ink-soft);max-width:44em}
+.page-hero .wrap{position:relative}
+.page-hero-staff{display:block;width:min(240px,62%);height:auto;margin:22px auto -46px;filter:drop-shadow(0 10px 16px rgba(20,83,45,.22));position:relative;z-index:1}
+@media (min-width:900px){
+  .page-hero{padding-bottom:52px}
+  .page-hero .wrap{padding-right:340px;min-height:300px}
+  .page-hero-staff{position:absolute;right:0;bottom:-52px;width:320px;margin:0}
+}
 .page-toc{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:2}
 .page-toc a{display:block;background:#fff;border:2px solid var(--g);border-radius:999px;padding:6px 16px;font-weight:900;font-size:15.5px;color:var(--g900);text-decoration:none}
 @media (hover:hover){ .page-toc a:hover{background:var(--g-soft)} }
@@ -933,6 +974,33 @@ html.is-intro .intro{
 .detail p{margin:0 0 12px}
 .detail p:last-child{margin-bottom:0}
 .detail h4{font-size:16.5px;font-weight:900;color:var(--g800);margin:14px 0 6px}
+.detail-media{display:grid;gap:16px;align-items:center;margin-bottom:12px}
+.detail-photo{margin:0;border-radius:18px;overflow:hidden;border:2px solid var(--card-line)}
+.detail-photo img{display:block;width:100%;height:auto}
+@media (min-width:700px){ .detail-media{grid-template-columns:1fr 1fr;gap:24px} }
+.detail-media--person{margin-bottom:0}
+.detail-person{margin:0 auto;max-width:200px}
+.detail-person img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(20,83,45,.18))}
+@media (min-width:700px){ .detail-media--person{grid-template-columns:1fr 240px} .detail-person{max-width:none} }
+/* 理由5：頼もしさを出す濃い緑のカード */
+.detail--hero{position:relative;overflow:hidden;color:#fff;border:0;
+  background:radial-gradient(circle at 85% 40%,rgba(255,217,26,.28) 0,rgba(255,217,26,0) 42%),
+             repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),
+             linear-gradient(150deg,var(--g800) 0%,var(--g950) 100%);
+  box-shadow:0 18px 40px rgba(11,52,25,.35)}
+.detail--hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--y)}
+.detail--hero h3{color:#fff;font-size:23px}
+.detail--hero strong{color:var(--y)}
+.detail--hero p{color:rgba(255,255,255,.92)}
+.hero-badge{display:flex;align-items:center;gap:14px;margin:4px 0 14px !important}
+.hero-badge__big{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50%;background:var(--y);color:var(--g950);font-size:44px;font-weight:900;line-height:1;box-shadow:0 0 0 6px rgba(255,217,26,.3);transform:rotate(-8deg)}
+.hero-badge__big small{display:block;font-size:14px;margin-top:4px}
+.hero-badge__txt{font-size:clamp(20px,4.6vw,26px);font-weight:900;color:#fff;line-height:1.4}
+.hero-tags{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hero-tags li{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,217,26,.7);color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:4px 14px}
+.detail--hero .detail-person{position:relative}
+.detail--hero .detail-person::before{content:"";position:absolute;left:50%;bottom:8%;width:100%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,var(--y-bright) 0,var(--y) 55%,var(--y-deep) 100%);z-index:0}
+.detail--hero .detail-person img{position:relative;z-index:1;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
 .check-list{list-style:none;margin:0 0 6px;padding:0}
 .check-list li{position:relative;padding-left:30px;margin:0 0 6px;line-height:1.7}
 .check-list li::before{content:"✓";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;line-height:1}
@@ -948,3 +1016,9 @@ html.is-intro .intro{
 nav.drawer a[aria-current="page"]{background:var(--y-bg);border-color:var(--y)}
 .more-link{margin:26px 0 0;position:relative;z-index:2}
 .more-link a{display:inline-block;background:var(--g800);color:#fff;font-weight:900;text-decoration:none;padding:13px 26px;border-radius:999px}
+
+/* よくある質問ページ：ヘッダー（黄）と本文の境目をはっきりさせる */
+#faq-all{background:var(--g-pale);border-top:6px solid var(--y)}
+#faq-all .faq-group{max-width:880px;margin-left:auto;margin-right:auto}
+#faq-all .faq-group h3{display:flex;align-items:center;gap:10px;font-size:21px}
+#faq-all .faq-group h3::before{content:"";flex:none;width:8px;height:26px;border-radius:4px;background:var(--g)}

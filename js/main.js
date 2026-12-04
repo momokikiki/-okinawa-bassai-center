@@ -70,6 +70,20 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
+  /* --- 理由1のスタッフ：画面にしっかり入ってから下から飛び出す --- */
+  var riseEls = document.querySelectorAll('.reason--hero figure');
+  if ('IntersectionObserver' in window && riseEls.length) {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('up');
+          rio.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.75 });
+    riseEls.forEach(function (el) { rio.observe(el); });
+  }
+
   /* --- blob parallax（スクロールでゆっくり漂う） --- */
   var paras = Array.prototype.slice.call(document.querySelectorAll('.para[data-speed]'));
   if (paras.length) {

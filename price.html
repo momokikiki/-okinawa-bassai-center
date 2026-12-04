@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=20261204" />
   </head>
   <body>
     <header class="site">
@@ -21,10 +21,10 @@
         </a>
         <div class="header-right">
           <span class="free-badge">見積もり・現場確認<br />無料</span>
-          <button type="button" class="btn btn-phone btn-header js-placeholder">
+          <a href="tel:0120685077" class="btn btn-phone btn-header">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 3.2c.5-.1 1 .2 1.3.7l1.3 2.6c.2.5.1 1-.2 1.4L7.6 9.6a13.6 13.6 0 0 0 6.8 6.8l1.7-1.4c.4-.3.9-.4 1.4-.2l2.6 1.3c.5.3.8.8.7 1.3l-.4 2.4c-.1.6-.6 1-1.2 1C11.3 20.4 3.6 12.7 3.2 4.4c0-.6.4-1.1 1-1.2l2.4 0Z"/></svg>
-            <span>電話で相談<span class="num"> 0120-XXX-XXX</span></span>
-          </button>
+            <span>電話で相談<span class="num"> 0120-685-077</span></span>
+          </a>
         </div>
         <button type="button" class="hamburger" id="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="メニューを開く">
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -56,6 +56,7 @@
           <h1>料金案内</h1>
           <p class="lead">金額はすべて最初から明示します。お見積もりで確定したあとの追加料金は一切発生しません。</p>
           <ul class="page-toc"><li><a href="#price-list">料金表</a></li><li><a href="#price-factor">料金が変わるポイント</a></li><li><a href="#price-pay">お見積もりとお支払い</a></li></ul>
+          <img class="page-hero-staff" src="images/page-hero-staff.webp" alt="下を指差して案内する地元スタッフ" width="500" height="363" />
         </div>
       </div>
 
@@ -68,7 +69,7 @@
               <p class="sec-label">料金案内</p>
               <h2 id="price-h">わかりやすい料金が、<br />安心の理由です</h2>
               <p>金額はすべて最初から明示。現場の状況で変わる場合は、作業前のお見積もりで確定してお伝えします。</p>
-              <p class="price-nofee">追加料金は一切発生しません。</p>
+              <p class="price-nofee">※追加料金は一切発生しません。</p>
             </div>
             <div class="price-stage rv" data-d="1">
               <img src="images/price-staff.webp" alt="料金を案内するように手を差し出すスタッフ" loading="lazy" />
@@ -101,7 +102,7 @@
                 <p class="price-main"><span class="price-num">14,800</span><span class="price-unit">円 ／ 軽トラ1台</span></p>
                 <p class="price-tax">税込価格です</p>
                 <p class="price-desc">ゴミの回収・処分もおまかせください。草刈り・伐採と同時にご依頼いただくと、まとめてお得になります。</p>
-                <p class="price-nofee">追加料金は一切発生しません。</p>
+                <p class="price-nofee">※追加料金は一切発生しません。</p>
               </div>
             </article>
           </div>
@@ -144,8 +145,13 @@
           </article>
           <article class="detail rv" data-d="2">
             <h3>お支払いは仕上がりを見てから</h3>
-            <p>作業後の写真をLINEでお送りし、仕上がりをご確認いただいてからのお支払いとなります。お支払い方法は準備中です。</p>
+            <p>作業後の写真をLINEでお送りし、仕上がりをご確認いただいてからのお支払いとなります。現金のほか、クレジットカードでのお支払いにも対応しています。</p>
           </article>
+          </div>
+          <div class="pay-cards rv" style="margin:32px auto 0;max-width:560px;padding:24px 20px;background:#fff;border:2px solid var(--card-line);border-radius:18px;box-shadow:var(--shadow-card);text-align:center">
+            <p style="font-weight:800;font-size:clamp(1.2rem,4.5vw,1.5rem);color:var(--g);margin:0 0 6px">クレジットカード決済OK</p>
+            <p style="font-size:.95rem;color:var(--ink-soft);margin:0 0 16px">VISA・Mastercard・JCB・American Express・Diners Club</p>
+            <img src="images/card.png" alt="ご利用いただけるクレジットカード：VISA、Mastercard、JCB、American Express、Diners Club" width="129" height="66" loading="lazy" style="width:280px;max-width:100%;height:auto" />
           </div>
         </div>
       </section>
@@ -166,10 +172,10 @@
             <h2 id="closing-h" class="rv">伸びすぎた草、気になるあの木。<br />まずは<span class="hl">写真を送るだけ</span>。</h2>
             <p class="rv" data-d="1">見積もり・現場確認は無料です。沖縄で草刈り10年以上の地元スタッフが、見積もりから作業・処分・写真報告まで、徹底的にサポートします。</p>
             <div class="closing-cta rv" data-d="2">
-              <button type="button" class="btn btn-phone btn-block js-placeholder">
+              <a href="tel:0120685077" class="btn btn-phone btn-block">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 3.2c.5-.1 1 .2 1.3.7l1.3 2.6c.2.5.1 1-.2 1.4L7.6 9.6a13.6 13.6 0 0 0 6.8 6.8l1.7-1.4c.4-.3.9-.4 1.4-.2l2.6 1.3c.5.3.8.8.7 1.3l-.4 2.4c-.1.6-.6 1-1.2 1C11.3 20.4 3.6 12.7 3.2 4.4c0-.6.4-1.1 1-1.2l2.4 0Z"/></svg>
-                <span>電話で無料見積もり<small>0120-XXX-XXX（番号は準備中）</small></span>
-              </button>
+                <span>電話で無料見積もり<small>0120-685-077（24時間受付）</small></span>
+              </a>
               <button type="button" class="btn btn-line btn-block js-placeholder">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5C6.2 3.5 1.5 7.3 1.5 12c0 2.7 1.6 5.1 4.1 6.7-.1.7-.5 2.1-1.2 3-.2.3 0 .7.4.6 1-.1 3-.7 4.1-1.4 1 .3 2 .4 3.1.4 5.8 0 10.5-3.8 10.5-8.5S17.8 3.5 12 3.5Zm-5.4 9.9c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Z"/></svg>
                 <span>LINEで写真見積もり<small>写真を送るだけ（準備中）</small></span>
@@ -213,18 +219,18 @@
     </footer>
 
     <div class="fixed-bar" role="navigation" aria-label="お問い合わせ">
-      <button type="button" class="btn btn-phone js-placeholder">
+      <a href="tel:0120685077" class="btn btn-phone">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6.6 3.2c.5-.1 1 .2 1.3.7l1.3 2.6c.2.5.1 1-.2 1.4L7.6 9.6a13.6 13.6 0 0 0 6.8 6.8l1.7-1.4c.4-.3.9-.4 1.4-.2l2.6 1.3c.5.3.8.8.7 1.3l-.4 2.4c-.1.6-.6 1-1.2 1C11.3 20.4 3.6 12.7 3.2 4.4c0-.6.4-1.1 1-1.2l2.4 0Z"/></svg>
-        <span>電話する<small>番号は準備中</small></span>
-      </button>
+        <span>電話する<small>24時間受付</small></span>
+      </a>
       <button type="button" class="btn btn-line js-placeholder">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 3.5C6.2 3.5 1.5 7.3 1.5 12c0 2.7 1.6 5.1 4.1 6.7-.1.7-.5 2.1-1.2 3-.2.3 0 .7.4.6 1-.1 3-.7 4.1-1.4 1 .3 2 .4 3.1.4 5.8 0 10.5-3.8 10.5-8.5S17.8 3.5 12 3.5Zm-5.4 9.9c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Z"/></svg>
         <span>LINEで相談<small>アカウント準備中</small></span>
       </button>
     </div>
 
-    <div class="toast" id="toast" role="status">電話番号・LINE公式アカウントは準備中です。<br />こちらはデザイン確認用のボタンです。</div>
+    <div class="toast" id="toast" role="status">LINE公式アカウントは準備中です。<br />こちらはデザイン確認用のボタンです。</div>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261204"></script>
   </body>
 </html>

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=20261204" />
     <script>
       /* ローディングの表示回数の切り替え
          INTRO_EVERY_TIME = true  … ページを開くたび（再読み込みでも）毎回表示する。デザイン確認用（今はこちら）
@@ -78,10 +78,10 @@
         </a>
         <div class="header-right">
           <span class="free-badge">見積もり・現場確認<br />無料</span>
-          <button type="button" class="btn btn-phone btn-header js-placeholder">
+          <a href="tel:0120685077" class="btn btn-phone btn-header">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 3.2c.5-.1 1 .2 1.3.7l1.3 2.6c.2.5.1 1-.2 1.4L7.6 9.6a13.6 13.6 0 0 0 6.8 6.8l1.7-1.4c.4-.3.9-.4 1.4-.2l2.6 1.3c.5.3.8.8.7 1.3l-.4 2.4c-.1.6-.6 1-1.2 1C11.3 20.4 3.6 12.7 3.2 4.4c0-.6.4-1.1 1-1.2l2.4 0Z"/></svg>
-            <span>電話で相談<span class="num"> 0120-XXX-XXX</span></span>
-          </button>
+            <span>電話で相談<span class="num"> 0120-685-077</span></span>
+          </a>
         </div>
         <button type="button" class="hamburger" id="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="メニューを開く">
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -124,10 +124,10 @@
               <span class="h1-sub">沖縄の草刈り・伐採は<span class="pop">おまかせ。</span></span>
             </h1>
             <div class="hero-cta rv" data-d="2">
-              <button type="button" class="btn btn-phone btn-block js-placeholder">
+              <a href="tel:0120685077" class="btn btn-phone btn-block">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 3.2c.5-.1 1 .2 1.3.7l1.3 2.6c.2.5.1 1-.2 1.4L7.6 9.6a13.6 13.6 0 0 0 6.8 6.8l1.7-1.4c.4-.3.9-.4 1.4-.2l2.6 1.3c.5.3.8.8.7 1.3l-.4 2.4c-.1.6-.6 1-1.2 1C11.3 20.4 3.6 12.7 3.2 4.4c0-.6.4-1.1 1-1.2l2.4 0Z"/></svg>
-                <span>電話で無料見積もり<small>0120-XXX-XXX（番号は準備中）</small></span>
-              </button>
+                <span>電話で無料見積もり<small>0120-685-077（24時間受付）</small></span>
+              </a>
               <button type="button" class="btn btn-line btn-block js-placeholder">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5C6.2 3.5 1.5 7.3 1.5 12c0 2.7 1.6 5.1 4.1 6.7-.1.7-.5 2.1-1.2 3-.2.3 0 .7.4.6 1-.1 3-.7 4.1-1.4 1 .3 2 .4 3.1.4 5.8 0 10.5-3.8 10.5-8.5S17.8 3.5 12 3.5Zm-5.4 9.9c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Z"/></svg>
                 <span>LINEで写真見積もり<small>写真を送るだけ（準備中）</small></span>
@@ -328,9 +328,17 @@
               </div>
             </li>
           </ul>
-          <figure class="service-photo rv">
-            <img src="images/bise-fukugi.webp" alt="本部町・備瀬のフクギ並木に続く、掃き清められた砂の道" loading="lazy" />
-            <figcaption>刈るだけじゃなく、綺麗な仕上がりを大切にしています</figcaption>
+          <figure class="finish-banner rv">
+            <div class="finish-slides" aria-hidden="true">
+              <img src="images/case-yard-after-1.webp" alt="" loading="lazy" />
+              <img src="images/case-slope-after.webp" alt="" loading="lazy" />
+              <img src="images/case-side-after.webp" alt="" loading="lazy" />
+              <img src="images/case-yard-after-2.webp" alt="" loading="lazy" />
+            </div>
+            <figcaption class="finish-copy">
+              <span class="finish-kicker">私たちのこだわり</span>
+              <strong class="finish-title">刈るだけじゃない。<br /><em>仕上がりの美しさ</em>で勝負します。</strong>
+            </figcaption>
           </figure>
           <p class="more-link rv"><a href="services.html">サービスをくわしく見る ›</a></p>
         </div>
@@ -396,7 +404,7 @@
               <p class="sec-label">料金案内</p>
               <h2 id="price-h">わかりやすい料金が、<br />安心の理由です</h2>
               <p>金額はすべて最初から明示。現場の状況で変わる場合は、作業前のお見積もりで確定してお伝えします。</p>
-              <p class="price-nofee">追加料金は一切発生しません。</p>
+              <p class="price-nofee">※追加料金は一切発生しません。</p>
             </div>
             <div class="price-stage rv" data-d="1">
               <img src="images/price-staff.webp" alt="料金を案内するように手を差し出すスタッフ" loading="lazy" />
@@ -429,7 +437,7 @@
                 <p class="price-main"><span class="price-num">14,800</span><span class="price-unit">円 ／ 軽トラ1台</span></p>
                 <p class="price-tax">税込価格です</p>
                 <p class="price-desc">ゴミの回収・処分もおまかせください。草刈り・伐採と同時にご依頼いただくと、まとめてお得になります。</p>
-                <p class="price-nofee">追加料金は一切発生しません。</p>
+                <p class="price-nofee">※追加料金は一切発生しません。</p>
               </div>
             </article>
           </div>
@@ -479,14 +487,14 @@
               <span class="step-num">4</span>
               <div>
                 <h3>作業・処分まで一括</h3>
-                <p>地元スタッフが、最初から最後まで一貫して対応します。地元スタッフが、見積もりから作業まで一貫して対応します。刈った草・伐った木の処分まで、まとめておまかせください。</p>
+                <p>作業は地元スタッフが行い、刈った草・伐った木の処分からゴミの回収まで一貫して対応します。面倒な後片付けも、まとめておまかせください。</p>
               </div>
             </li>
             <li class="rv" data-d="2">
               <span class="step-num">5</span>
               <div>
                 <h3>写真で完了報告</h3>
-                <p>作業前後の写真をLINEでお送りします。仕上がりをご確認いただいてから、お支払いとなります。</p>
+                <p>作業前後の写真をLINEでお送りします。仕上がりをご確認いただいてから、お支払いとなります。現金のほか、クレジットカード（VISA・Mastercard・JCB・American Express・Diners Club）もご利用いただけます。</p>
               </div>
             </li>
           </ol>
@@ -658,13 +666,13 @@
           </div>
           <dl class="company-table rv">
             <div><dt>屋号</dt><dd>沖縄伐採センター</dd></div>
-            <div><dt>代表者</dt><dd class="tbd">準備中</dd></div>
-            <div><dt>所在地</dt><dd class="tbd">準備中</dd></div>
-            <div><dt>電話番号</dt><dd class="tbd">準備中</dd></div>
+            <div><dt>代表者</dt><dd>比嘉 拓也</dd></div>
+            <div><dt>所在地</dt><dd>【本社】沖縄県沖縄市松本1丁目14-12-102</dd></div>
+            <div><dt>電話番号</dt><dd><a href="tel:0120685077">0120-685-077</a></dd></div>
             <div><dt>LINE</dt><dd class="tbd">準備中</dd></div>
-            <div><dt>営業時間</dt><dd class="tbd">準備中</dd></div>
+            <div><dt>営業時間</dt><dd>8:00〜17:00<br />（お電話の受付は24時間）</dd></div>
             <div><dt>事業内容</dt><dd>草刈り・草むしり／伐採・特殊伐採／剪定／抜根／防草シート・除草対策／空き地・空き家管理／倒木処理／お墓の草刈り・清掃／ゴミの収集運搬</dd></div>
-            <div><dt>対応エリア</dt><dd>沖縄本島全域（26市町村）</dd></div>
+            <div><dt>対応エリア</dt><dd>沖縄本島全域（26市町村）<br />※離島は対象外です</dd></div>
           </dl>
           <p class="more-link rv"><a href="company.html">会社案内をくわしく見る ›</a></p>
         </div>
@@ -686,10 +694,10 @@
             <h2 id="closing-h" class="rv">伸びすぎた草、気になるあの木。<br />まずは<span class="hl">写真を送るだけ</span>。</h2>
             <p class="rv" data-d="1">見積もり・現場確認は無料です。沖縄で草刈り10年以上の地元スタッフが、見積もりから作業・処分・写真報告まで、徹底的にサポートします。</p>
             <div class="closing-cta rv" data-d="2">
-              <button type="button" class="btn btn-phone btn-block js-placeholder">
+              <a href="tel:0120685077" class="btn btn-phone btn-block">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 3.2c.5-.1 1 .2 1.3.7l1.3 2.6c.2.5.1 1-.2 1.4L7.6 9.6a13.6 13.6 0 0 0 6.8 6.8l1.7-1.4c.4-.3.9-.4 1.4-.2l2.6 1.3c.5.3.8.8.7 1.3l-.4 2.4c-.1.6-.6 1-1.2 1C11.3 20.4 3.6 12.7 3.2 4.4c0-.6.4-1.1 1-1.2l2.4 0Z"/></svg>
-                <span>電話で無料見積もり<small>0120-XXX-XXX（番号は準備中）</small></span>
-              </button>
+                <span>電話で無料見積もり<small>0120-685-077（24時間受付）</small></span>
+              </a>
               <button type="button" class="btn btn-line btn-block js-placeholder">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5C6.2 3.5 1.5 7.3 1.5 12c0 2.7 1.6 5.1 4.1 6.7-.1.7-.5 2.1-1.2 3-.2.3 0 .7.4.6 1-.1 3-.7 4.1-1.4 1 .3 2 .4 3.1.4 5.8 0 10.5-3.8 10.5-8.5S17.8 3.5 12 3.5Zm-5.4 9.9c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Z"/></svg>
                 <span>LINEで写真見積もり<small>写真を送るだけ（準備中）</small></span>
@@ -733,18 +741,18 @@
     </footer>
 
     <div class="fixed-bar" role="navigation" aria-label="お問い合わせ">
-      <button type="button" class="btn btn-phone js-placeholder">
+      <a href="tel:0120685077" class="btn btn-phone">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6.6 3.2c.5-.1 1 .2 1.3.7l1.3 2.6c.2.5.1 1-.2 1.4L7.6 9.6a13.6 13.6 0 0 0 6.8 6.8l1.7-1.4c.4-.3.9-.4 1.4-.2l2.6 1.3c.5.3.8.8.7 1.3l-.4 2.4c-.1.6-.6 1-1.2 1C11.3 20.4 3.6 12.7 3.2 4.4c0-.6.4-1.1 1-1.2l2.4 0Z"/></svg>
-        <span>電話する<small>番号は準備中</small></span>
-      </button>
+        <span>電話する<small>24時間受付</small></span>
+      </a>
       <button type="button" class="btn btn-line js-placeholder">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 3.5C6.2 3.5 1.5 7.3 1.5 12c0 2.7 1.6 5.1 4.1 6.7-.1.7-.5 2.1-1.2 3-.2.3 0 .7.4.6 1-.1 3-.7 4.1-1.4 1 .3 2 .4 3.1.4 5.8 0 10.5-3.8 10.5-8.5S17.8 3.5 12 3.5Zm-5.4 9.9c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Zm3.8 0c-.7 0-1.2-.7-1.2-1.5s.5-1.5 1.2-1.5 1.2.7 1.2 1.5-.5 1.5-1.2 1.5Z"/></svg>
         <span>LINEで相談<small>アカウント準備中</small></span>
       </button>
     </div>
 
-    <div class="toast" id="toast" role="status">電話番号・LINE公式アカウントは準備中です。<br />こちらはデザイン確認用のボタンです。</div>
+    <div class="toast" id="toast" role="status">LINE公式アカウントは準備中です。<br />こちらはデザイン確認用のボタンです。</div>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261204"></script>
   </body>
 </html>
